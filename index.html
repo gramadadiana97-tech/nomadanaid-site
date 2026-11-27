@@ -7,8 +7,10 @@
 <meta name="description" content="Nomadanaid is a creative direction, brand, and AI-native video practice for teams who need work that looks expensive and moves fast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<!-- Free stand-ins, used only until the licensed files are in /assets/fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/book/diana-cutout.webp">
+<link rel="stylesheet" href="css/book.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -16,152 +18,114 @@
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="index.html" class="logo"><img src="assets/images/nomadanaid-logo.png" alt="Nomadanaid" width="1151" height="137"></a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
-    <nav class="site-nav">
-      <a href="work.html">Work</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="contact.html" class="btn btn-accent">Start a project</a>
-    </nav>
-  </div>
+<header class="bar">
+  <a class="logo" href="#cover">Nomadanaid</a>
+  <nav aria-label="Sections">
+    <a href="#index">Index</a><a href="#wawa">Wawa</a><a href="#brandskin">BrandSkin</a><a href="#ai">AI Production</a><a href="#claire">Claire</a><a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<main>
+<main class="stage"><div class="book" id="book" aria-label="Portfolio book"></div></main>
+<div class="ctrl"><button id="prev">← Previous</button><span id="where">Cover</span><button id="next">Next →</button></div>
 
-  <section class="cover-hero">
-    <span class="vlabel edge-label">Nomadanaid · Creative Direction Studio</span>
-    <div class="cover-wrap">
-      <span class="kicker">Creative Direction · Brand · AI Video</span>
-      <h1 class="cover-headline">
-        <div class="cover-line">
-          <span class="cover-fit">HELLO, I'M <em class="accent-word">DIANA</em></span>
-        </div>
-        <div class="cover-line">
-          <span class="cover-fit">CREATIVE<wbr><span class="cover-media"><img src="assets/images/wawa/wawa-03-protocol-lineup.jpg" alt="" loading="lazy" width="200" height="250"></span><wbr>DIRECTOR</span>
-        </div>
-        <div class="cover-line">
-          <span class="cover-fit">AND AI VIDEO<wbr><span class="cover-media cover-media--video"><video muted loop autoplay playsinline><source src="assets/video/wawa-hero.mp4" type="video/mp4"></video></span><wbr>PRODUCER</span>
-        </div>
-      </h1>
-      <div class="cover-foot">
-        <p class="dek reveal" style="--reveal-delay:0.85s">I make brands look 10x their budget. Concept, design,
-          and AI-produced video, all from one desk.</p>
-        <div class="hero-actions reveal" style="--reveal-delay:0.95s">
-          <a href="work.html" class="btn btn-accent">See the work</a>
-          <a href="contact.html" class="btn">Start a project</a>
-        </div>
-      </div>
+<!-- Source pages. Desktop: bound into the book by js/book.js. Mobile: shown as a stack. -->
+<div class="stack" id="stack">
+
+  <section class="sp cover-m" id="cover" data-k="0">
+    <div class="cov">
+      <div class="w" aria-hidden="true">Nomadanaid</div>
+      <img class="me" src="assets/book/diana-cutout.webp" alt="Diana Gramada">
+      <div class="clip" aria-hidden="true"><div class="w">Nomadanaid</div></div>
+      <div class="top"><span class="brand">Nomadanaid</span><a class="pill" href="contact.html"><i>→</i>Start a project</a></div>
+      <div class="row"><span>Creative direction</span><hr><span>2026</span><hr><span>AI video</span></div>
     </div>
   </section>
 
-  <section class="folder-section" aria-label="Selected work">
-    <div class="container folder-head">
-      <div class="edit-rule">
-        <span class="kicker">Selected Work</span>
-      </div>
-      <h2 class="edit-section-title reveal">Recent<br>direction.</h2>
+  <!-- k1 -->
+  <section class="sp" id="index" data-k="1"><div class="page intro L">
+    <div class="lab" style="position:absolute;left:4cqw;top:4cqw">Hello, I’m Diana</div>
+    <div class="q">I make brands look <em>ten times</em> their budget.</div>
+    <div class="p">Concept, design and AI-produced video, all from one desk. Tax consultant, HR, television set design, then five years in design and video. I understand how a business works, how to read the people inside it and how to stage something so it lands.</div>
+    <div class="cols"><div><span>Practice</span>Creative direction<br>Brand &amp; identity<br>Motion · AI video</div><div><span>Languages</span>Romanian<br>English<br>Italian, soon</div><div><span>Based</span>Romania<br>Working worldwide</div></div>
+    <span class="folio">02</span></div></section>
+  <section class="sp" data-k="1"><div class="page R">
+    <div class="lab" style="position:absolute;left:4cqw;top:4cqw">Index</div>
+    <div class="idx">
+      <a href="#wawa">Wawa<small>Brand · Campaign</small></a>
+      <a href="#brandskin">BrandSkin<small>Creative lead</small></a>
+      <a href="#ai">AI Production<small>Film · Ads</small></a>
+      <a href="#claire">Claire<small>Fine jewelry</small></a>
+      <a href="#contact">Contact<small>Start a project</small></a>
     </div>
+    <span class="folio">03</span></div></section>
 
-    <div class="folder-scene" aria-hidden="true" data-stagger>
-      <div class="folder-base reveal"></div>
-      <figure class="folder-photo folder-photo--1 reveal">
-        <img src="assets/images/wawa/wawa-01-serum-banner.jpg" alt="" loading="lazy" width="480" height="600">
-      </figure>
-      <figure class="folder-photo folder-photo--2 reveal">
-        <img src="assets/images/wawa/wawa-05-campaign-cadou.jpg" alt="" loading="lazy" width="480" height="480">
-      </figure>
-      <figure class="folder-photo folder-photo--3 reveal">
-        <img src="assets/images/wawa/wawa-03-protocol-lineup.jpg" alt="" loading="lazy" width="480" height="600">
-      </figure>
+  <!-- k2 Wawa -->
+  <section class="sp" id="wawa" data-k="2"><div class="page onimg L">
+    <img class="bleed" src="assets/book/w-portrait.jpg" alt="Wawa campaign portrait with serum">
+    <div class="word">Wawa</div><span class="folio">04</span></div></section>
+  <section class="sp" data-k="2"><div class="page onimg R">
+    <img class="bleed" src="assets/book/w-cream.jpg" alt="Wawa cream texture, hand touching jar">
+    <div class="word">Campaign</div><span class="folio">05</span></div></section>
+
+  <!-- k3 Wawa info -->
+  <section class="sp" data-k="3"><div class="page info L">
+    <div class="lab" style="position:absolute;left:4cqw;top:4cqw">01 — Wawa</div>
+    <a class="more" href="work-wawa.html">Full case study</a>
+    <div class="t">Seven colours, <em>one system.</em></div>
+    <div class="body"><p>A Romanian fresh-cosmetics line made in weekly micro-batches. A strong founder story and seven product colours, with nothing holding them together.</p><p>I built a brand book that turns the colours into chapters on a black base and three neutrals, and paid media that reads like editorial, in the founder’s own words.</p></div>
+    <div class="nums"><div><b>2.1–3.5x</b><span>Return on ad spend</span></div><div><b>1.5M+</b><span>Impressions, three campaigns</span></div><div><b>350+</b><span>Purchases, Anniversary</span></div></div>
+    <div class="meta cols"><div><span>Client</span>Wawa</div><div><span>Role</span>Creative direction</div><div><span>Year</span>2026</div></div>
+    <span class="folio">06</span></div></section>
+  <section class="sp" data-k="3"><div class="page R">
+    <div class="pair"><img src="assets/book/w-dropper.jpg" alt="P02 Sculpt serum dropper"><img src="assets/book/w-skin.jpg" alt="Skin macro with serum droplets"></div>
+    <span class="folio" style="color:#fff">07</span></div></section>
+
+  <!-- k4 BrandSkin -->
+  <section class="sp" id="brandskin" data-k="4"><div class="page onimg dk L">
+    <video class="bleed" src="assets/book/v-cocos.mp4" autoplay muted loop playsinline></video>
+    <div class="word">BrandSkin</div>
+    <div class="lab" style="position:absolute;left:4cqw;bottom:8cqw">Mr Cocos — AI production</div><span class="folio">08</span></div></section>
+  <section class="sp" data-k="4"><div class="page info R">
+    <div class="lab" style="position:absolute;left:4cqw;top:4cqw">02 — BrandSkin</div>
+    <a class="more" href="work-brandskin.html">Full case study</a>
+    <img class="reel" src="assets/book/b-reel.jpg" alt="Reel cover for Sănătate Intimă">
+    <div class="t" style="right:40%">Creative lead, <em>across an agency.</em></div>
+    <div class="body" style="width:54%;top:48cqw"><p>A channel built from zero for Sănătate Intimă: edit, structure, grade, audio, the reel system and the covers. Plus AI production for Mr Cocos and the full edit of the Sufletul pe Tocuri podcast.</p></div>
+    <div class="meta cols"><div><span>Top reel</span>238K views</div><div><span>Early videos</span>45K · 43K · 31K</div><div><span>Year</span>2026, ongoing</div></div>
+    <span class="folio">09</span></div></section>
+
+  <!-- k5 AI -->
+  <section class="sp" id="ai" data-k="5"><div class="page onimg dk L">
+    <video class="bleed" src="assets/book/v-pantera.mp4" autoplay muted loop playsinline></video>
+    <div class="word">AI Production</div>
+    <div class="lab" style="position:absolute;left:4cqw;bottom:8cqw">Pantera — self-initiated</div><a class="more" href="work-ai.html" style="color:#fff">Full case study</a><span class="folio">10</span></div></section>
+  <section class="sp" data-k="5"><div class="page dk R">
+    <div class="tri"><video src="assets/book/v-tomato.mp4" autoplay muted loop playsinline></video><video src="assets/book/v-butter.mp4" autoplay muted loop playsinline></video><video class="tall" src="assets/book/v-ugc.mp4" autoplay muted loop playsinline></video></div>
+    <span class="folio" style="color:#fff">11</span></div></section>
+
+  <!-- k6 Claire -->
+  <section class="sp" id="claire" data-k="6"><div class="page onimg L">
+    <img class="bleed" src="assets/book/c3.jpg" alt="Claire pearl choker">
+    <div class="word">Claire</div><span class="folio">12</span></div></section>
+  <section class="sp" data-k="6"><div class="page onimg R">
+    <img class="bleed" src="assets/book/c2.jpg" alt="The Claire Gazette campaign"><span class="folio">13</span></div></section>
+
+  <!-- k7 Contact -->
+  <section class="sp" id="contact" data-k="7"><div class="page ct L">
+    <div class="lab" style="position:absolute;left:4cqw;top:4cqw">Contact</div>
+    <div class="t">Have a brief? Let’s talk.</div>
+    <a class="mail" href="mailto:gramadadiana97@gmail.com"><span>gramadadiana97@gmail.com</span><span>→</span></a>
+    <span class="folio">14</span></div></section>
+  <section class="sp" data-k="7"><div class="page dk foot R">
+    <div class="cols">
+      <div><span>Studio</span>Nomadanaid<br>Creative direction,<br>brand &amp; AI video</div>
+      <div><span>Social</span><a href="https://www.instagram.com/dianagramada/">Instagram</a><a href="https://www.linkedin.com/in/diana-gramada-130a26179/">LinkedIn</a><a href="https://www.behance.net/dianagramada97">Behance</a></div>
+      <div><span>Pages</span><a href="work.html">All work</a><a href="about.html">About</a><a href="contact.html">Start a project</a></div>
+      <div><span>Email</span><a href="mailto:gramadadiana97@gmail.com">gramadadiana97@gmail.com</a></div>
     </div>
+    <div class="copy">© Nomadanaid 2026</div></div></section>
+</div>
 
-    <nav class="folder-tabs" aria-label="Project tabs" data-stagger>
-      <a class="folder-tab reveal" href="work-wawa.html">
-        <span class="folder-tab-num">001</span>
-        <span class="folder-tab-name">Wawa</span>
-        <span class="folder-tab-arrow">&rarr;</span>
-      </a>
-      <a class="folder-tab reveal" href="work-brandskin.html">
-        <span class="folder-tab-num">002</span>
-        <span class="folder-tab-name">BrandSkin</span>
-        <span class="folder-tab-arrow">&rarr;</span>
-      </a>
-      <a class="folder-tab reveal" href="work-ai.html">
-        <span class="folder-tab-num">003</span>
-        <span class="folder-tab-name">AI Production</span>
-        <span class="folder-tab-arrow">&rarr;</span>
-      </a>
-    </nav>
-
-    <div class="container" style="margin-top: 32px;">
-      <a href="work.html" class="btn">View all work</a>
-    </div>
-  </section>
-
-  <section class="container">
-    <div class="edit-rule">
-      <span class="kicker">Capabilities</span>
-    </div>
-    <h2 class="edit-section-title reveal">What I<br>do.</h2>
-    <div class="edit-caps" data-stagger>
-      <div class="edit-cap reveal">
-        <span class="edit-cap-num">01</span>
-        <h3>Creative Direction</h3>
-        <p>Setting the visual and narrative logic a brand runs on, across campaigns, launches, and every touchpoint in between.</p>
-      </div>
-      <div class="edit-cap reveal">
-        <span class="edit-cap-num">02</span>
-        <h3>Brand &amp; Identity Systems</h3>
-        <p>Marks, type, color, motion principles. Built as a system, not a one-off deliverable.</p>
-      </div>
-      <div class="edit-cap reveal">
-        <span class="edit-cap-num">03</span>
-        <h3>Motion Design</h3>
-        <p>Title sequences, kinetic type, and animated identity work built to hold up at broadcast quality.</p>
-      </div>
-      <div class="edit-cap reveal">
-        <span class="edit-cap-num">04</span>
-        <h3>AI Video Production</h3>
-        <p>AI-native production pipelines for brand film, campaign content, and rapid concept-to-output turnaround.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="edit-cta">
-    <div class="container edit-cta-grid">
-      <h2 class="reveal">Have a brief?<br><em class="accent-word">Let's talk.</em></h2>
-      <a href="contact.html" class="btn btn-accent reveal">Start a project →</a>
-    </div>
-  </section>
-
-  <div class="container" style="padding: 32px 0 48px;">
-    <a href="https://www.behance.net/dianagramada97" target="_blank" rel="noopener" class="case-inline-link reveal">Full archive <span class="case-inline-link-arrow">→</span></a>
-  </div>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">Nomadanaid</div>
-    <div class="footer-links">
-      <a href="mailto:gramadadiana97@gmail.com">gramadadiana97@gmail.com</a>
-      <div class="footer-social">
-        <a href="https://www.instagram.com/dianagramada/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/in/diana-gramada-130a26179/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.behance.net/dianagramada97" target="_blank" rel="noopener">Behance</a>
-      </div>
-    </div>
-    <div class="footer-meta">© <span id="year"></span> Nomadanaid. All rights reserved.</div>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/main.js"></script>
-<script src="js/gsap-effects.js"></script>
-<script src="js/hero-fit.js"></script>
+<script src="js/book.js"></script>
 </body>
 </html>
