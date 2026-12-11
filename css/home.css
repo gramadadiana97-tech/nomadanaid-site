@@ -1,0 +1,150 @@
+/* ------------------------------------------------------------------
+   NOMADANAID · page 1
+   One room, one lamp, one person. Text sits in the empty wall to her left.
+   Paper voice: OT L22 (Olivetti Historical Archives / Cappelli Identity Design).
+   Hardware labels: Open Gorton (MIT, see assets/fonts/OPEN-GORTON-LICENSE.txt).
+   Red is used for one thing only: the lit lamp on the key (live).
+------------------------------------------------------------------- */
+
+/* OT L22: drop the files from the Archivio Storico Olivetti into assets/fonts/
+   with these names. Until then the fallback stack below is used. */
+@font-face {
+  font-family: 'OT L22';
+  src: url('../assets/fonts/ot-l22-bold.woff2') format('woff2'),
+       url('../assets/fonts/ot-l22-bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'OT L22';
+  src: url('../assets/fonts/ot-l22-regular.woff2') format('woff2'),
+       url('../assets/fonts/ot-l22-regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gorton';
+  src: url('../assets/fonts/open-gorton-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --room: #0E0D0B;
+  --hardware: #2A2723;
+  --label: #9C958A;
+  --paper: #EEEAE2;
+  --live: #FF4A3D;
+
+  --paper-font: 'OT L22', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --label-font: 'Gorton', 'Courier New', monospace;
+  --edge: clamp(24px, 5.5vw, 96px);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--room); color: var(--paper); }
+body { font-family: var(--paper-font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ---------- top bar ---------- */
+.bar {
+  position: absolute; z-index: 3; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28px var(--edge);
+  font-family: var(--label-font);
+  font-size: 13px; letter-spacing: 0.12em; color: var(--paper);
+}
+.bar-nav { display: flex; gap: 32px; }
+.bar, .services, .key { word-spacing: -0.25em; }
+@media (max-width: 600px) {
+  .bar { padding: 22px var(--edge); font-size: 11px; }
+  .bar-nav { gap: 18px; }
+  .bar-nav a[href="work.html"] { display: none; } /* sits under the lamp glare; the key below leads to the work */
+}
+.bar-nav a { color: var(--label); transition: color .2s; }
+.bar-nav a:hover, .bar-nav a:focus-visible { color: var(--paper); }
+
+/* ---------- stage: mobile and narrow screens first (image, then copy) ---------- */
+.stage { position: relative; }
+.stage-image img {
+  width: 100%; height: auto;
+  /* the floor runs into the room colour instead of ending on a hard edge */
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+}
+
+.copy { padding: 4px var(--edge) 72px; max-width: 560px; }
+
+.headline {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(30px, 7.6vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.headline br { display: none; }
+
+.services {
+  margin: 22px 0 0;
+  font-family: var(--label-font);
+  font-size: 12px; letter-spacing: 0.1em; line-height: 1.6;
+  color: var(--label);
+}
+
+.key {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 36px; padding: 15px 22px 14px;
+  background: var(--hardware);
+  border: 1px solid #3A362F;
+  font-family: var(--label-font);
+  font-size: 13px; letter-spacing: 0.12em;
+  color: var(--paper);
+  transition: background .2s, border-color .2s;
+}
+.key:hover { background: #34302A; border-color: #4A453C; }
+.key:focus-visible, .sprint:focus-visible, .bar a:focus-visible {
+  outline: 2px solid var(--paper); outline-offset: 4px;
+}
+.key-lamp {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 6px rgba(255, 74, 61, 0.55);
+}
+
+.sprint {
+  display: block; width: fit-content; margin-top: 18px;
+  font-size: 15px; color: var(--label);
+  border-bottom: 1px solid rgba(156, 149, 138, 0.4);
+  padding-bottom: 2px;
+  transition: color .2s, border-color .2s;
+}
+.sprint:hover { color: var(--paper); border-color: var(--paper); }
+
+/* ---------- wide screens: full-bleed room, copy in the empty wall to her left ---------- */
+@media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
+  .stage { height: 100vh; height: 100svh; overflow: hidden; }
+  .stage-image img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 45%;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .copy {
+    position: absolute; z-index: 2;
+    left: var(--edge); top: 19vh;
+    max-width: none; padding: 0;
+  }
+  .headline { font-size: clamp(30px, 2.65vw, 50px); }
+  .headline br { display: inline; }
+}
+
+/* ---------- arrival: copy settles in after the room ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .copy > * { opacity: 0; animation: settle .9s cubic-bezier(.22,1,.36,1) forwards; }
+  .headline { animation-delay: .35s; }
+  .services { animation-delay: .55s; }
+  .key      { animation-delay: .7s; }
+  .sprint   { animation-delay: .8s; }
+  @keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
