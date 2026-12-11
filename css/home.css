@@ -122,7 +122,7 @@ p { margin: 0; }
   .feed { gap: 10px; }
   .feed-cam, .tc { display: none; }
   .bar-nav { gap: 14px; }
-  .bar-nav a[href="work.html"] { display: none; } /* the key below leads to the work */
+  .bar-nav a[href*="behance"] { display: none; } /* the key below leads to the work */
 }
 
 /* ---------- wide screens: the feed fills the screen ---------- */
