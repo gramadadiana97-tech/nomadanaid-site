@@ -5,3 +5,6 @@
 # Unused/oversized original source footage, not referenced by any page
 assets/video/wawa-hero-original.mov
 assets/video/brandskin/brandskin-04-mrcocos-scene-original.mov
+
+# Personal-use-only font: not licensed for redistribution. Keep out of the public repo.
+assets/fonts/olivetti-lettera-22.woff2

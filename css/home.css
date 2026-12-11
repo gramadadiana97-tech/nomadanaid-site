@@ -2,33 +2,24 @@
    NOMADANAID · page 1
    The visitor is watching a live feed: CAM 1, tally light on, PAL timecode
    running, and what she says arrives as a broadcast subtitle.
-   Paper voice: OT L22 (Olivetti Historical Archives / Cappelli Identity Design).
-   Hardware labels: Open Gorton (MIT, see assets/fonts/OPEN-GORTON-LICENSE.txt).
+   Human voice (subtitle): zai Olivetti Lettera 22 Typewriter, Tomasz Skowronski.
+     Personal-use licence only: needs a commercial licence before launch, and the
+     file is kept out of the public repo (see .gitignore).
+   Machine voice (labels, keys, the words on the wall): Turret Road (OFL, see
+     assets/fonts/TURRET-ROAD-OFL.txt).
    Red is used for one thing only: the tally light (live).
 ------------------------------------------------------------------- */
 
-/* OT L22: drop the files into assets/fonts/ with these names.
-   Until then the fallback stack below is used. */
 @font-face {
-  font-family: 'OT L22';
-  src: url('../assets/fonts/ot-l22-regular.woff2') format('woff2'),
-       url('../assets/fonts/ot-l22-regular.otf') format('opentype');
+  font-family: 'Lettera 22';
+  src: url('../assets/fonts/olivetti-lettera-22.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
-@font-face {
-  font-family: 'OT L22';
-  src: url('../assets/fonts/ot-l22-bold.woff2') format('woff2'),
-       url('../assets/fonts/ot-l22-bold.otf') format('opentype');
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Gorton';
-  src: url('../assets/fonts/open-gorton-regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
+@font-face { font-family: 'Turret Road'; src: url('../assets/fonts/turret-road-light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Turret Road'; src: url('../assets/fonts/turret-road-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Turret Road'; src: url('../assets/fonts/turret-road-medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Turret Road'; src: url('../assets/fonts/turret-road-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 :root {
   --room: #0E0D0B;
@@ -37,8 +28,8 @@
   --paper: #EEEAE2;
   --live: #FF4A3D;
 
-  --paper-font: 'OT L22', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --label-font: 'Gorton', 'Courier New', monospace;
+  --paper-font: 'Lettera 22', 'Courier New', monospace;
+  --label-font: 'Turret Road', 'Courier New', monospace;
   --edge: clamp(20px, 3.2vw, 56px);
 }
 
@@ -49,10 +40,11 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 p { margin: 0; }
 
-/* hardware labels: Gorton, caps, tight word spacing */
-.bar, .services, .key {
+/* machine voice: Turret Road, lowercase, as on the wall */
+.bar, .services, .key, .sprint {
   font-family: var(--label-font);
-  font-size: 12px; letter-spacing: 0.12em; word-spacing: -0.25em;
+  font-weight: 500;
+  font-size: 15px; letter-spacing: 0.04em;
 }
 
 /* ---------- monitor overlay: feed info left, navigation right ---------- */
@@ -62,7 +54,7 @@ p { margin: 0; }
   padding: 24px var(--edge);
 }
 .feed { display: flex; align-items: center; gap: 14px; color: var(--label); }
-.feed-mark { color: var(--paper); }
+.feed-mark img { height: 15px; width: auto; }
 .tally {
   width: 8px; height: 8px; border-radius: 50%;
   background: var(--live);
@@ -83,8 +75,8 @@ p { margin: 0; }
   margin: 0 auto; padding: 0 var(--edge);
   text-align: center;
   font-weight: 400;
-  font-size: clamp(16px, 4.3vw, 30px);
-  line-height: 1.62;
+  font-size: clamp(16px, 4.3vw, 28px);
+  line-height: 1.7;
 }
 .subtitle span {
   background: rgba(10, 9, 8, 0.86);
@@ -107,13 +99,13 @@ p { margin: 0; }
   background: var(--hardware);
   border: 1px solid #3A362F;
   color: var(--paper);
-  font-size: 13px;
+  font-size: 16px; font-weight: 700;
   transition: background .2s, border-color .2s;
 }
 .key:hover { background: #34302A; border-color: #4A453C; }
 
 .sprint {
-  font-size: 15px; color: var(--label);
+  font-size: 16px; color: var(--label);
   border-bottom: 1px solid rgba(156, 149, 138, 0.4);
   padding-bottom: 2px;
   transition: color .2s, border-color .2s;
@@ -125,7 +117,8 @@ p { margin: 0; }
 }
 
 @media (max-width: 600px) {
-  .bar { padding: 18px var(--edge); font-size: 10.5px; }
+  .bar { padding: 18px var(--edge); font-size: 13px; }
+  .feed-mark img { height: 12px; }
   .feed { gap: 10px; }
   .feed-cam, .tc { display: none; }
   .bar-nav { gap: 14px; }
@@ -150,6 +143,11 @@ p { margin: 0; }
   }
   .actions { flex-direction: row; align-items: center; gap: 28px; }
   .actions .key { order: 0; }
+  .strip { justify-content: flex-end; }
+  .services {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
 }
 
 /* ---------- arrival: the subtitle cuts in after the picture, like a caption ---------- */
