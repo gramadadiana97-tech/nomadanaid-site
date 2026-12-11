@@ -1,25 +1,26 @@
 /* ------------------------------------------------------------------
    NOMADANAID · page 1
-   One room, one lamp, one person. Text sits in the empty wall to her left.
+   The visitor is watching a live feed: CAM 1, tally light on, PAL timecode
+   running, and what she says arrives as a broadcast subtitle.
    Paper voice: OT L22 (Olivetti Historical Archives / Cappelli Identity Design).
    Hardware labels: Open Gorton (MIT, see assets/fonts/OPEN-GORTON-LICENSE.txt).
-   Red is used for one thing only: the lit lamp on the key (live).
+   Red is used for one thing only: the tally light (live).
 ------------------------------------------------------------------- */
 
-/* OT L22: drop the files from the Archivio Storico Olivetti into assets/fonts/
-   with these names. Until then the fallback stack below is used. */
-@font-face {
-  font-family: 'OT L22';
-  src: url('../assets/fonts/ot-l22-bold.woff2') format('woff2'),
-       url('../assets/fonts/ot-l22-bold.otf') format('opentype');
-  font-weight: 700;
-  font-display: swap;
-}
+/* OT L22: drop the files into assets/fonts/ with these names.
+   Until then the fallback stack below is used. */
 @font-face {
   font-family: 'OT L22';
   src: url('../assets/fonts/ot-l22-regular.woff2') format('woff2'),
        url('../assets/fonts/ot-l22-regular.otf') format('opentype');
   font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'OT L22';
+  src: url('../assets/fonts/ot-l22-bold.woff2') format('woff2'),
+       url('../assets/fonts/ot-l22-bold.otf') format('opentype');
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
@@ -38,7 +39,7 @@
 
   --paper-font: 'OT L22', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --label-font: 'Gorton', 'Courier New', monospace;
-  --edge: clamp(24px, 5.5vw, 96px);
+  --edge: clamp(20px, 3.2vw, 56px);
 }
 
 * { box-sizing: border-box; }
@@ -46,74 +47,72 @@ html, body { margin: 0; background: var(--room); color: var(--paper); }
 body { font-family: var(--paper-font); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
+p { margin: 0; }
 
-/* ---------- top bar ---------- */
+/* hardware labels: Gorton, caps, tight word spacing */
+.bar, .services, .key {
+  font-family: var(--label-font);
+  font-size: 12px; letter-spacing: 0.12em; word-spacing: -0.25em;
+}
+
+/* ---------- monitor overlay: feed info left, navigation right ---------- */
 .bar {
   position: absolute; z-index: 3; top: 0; left: 0; right: 0;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 28px var(--edge);
-  font-family: var(--label-font);
-  font-size: 13px; letter-spacing: 0.12em; color: var(--paper);
+  padding: 24px var(--edge);
 }
-.bar-nav { display: flex; gap: 32px; }
-.bar, .services, .key { word-spacing: -0.25em; }
-@media (max-width: 600px) {
-  .bar { padding: 22px var(--edge); font-size: 11px; }
-  .bar-nav { gap: 18px; }
-  .bar-nav a[href="work.html"] { display: none; } /* sits under the lamp glare; the key below leads to the work */
+.feed { display: flex; align-items: center; gap: 14px; color: var(--label); }
+.feed-mark { color: var(--paper); }
+.tally {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 5px rgba(255, 74, 61, 0.6);
 }
+.tc { font-variant-numeric: tabular-nums; min-width: 11ch; }
+.bar-nav { display: flex; gap: 28px; }
 .bar-nav a { color: var(--label); transition: color .2s; }
 .bar-nav a:hover, .bar-nav a:focus-visible { color: var(--paper); }
 
-/* ---------- stage: mobile and narrow screens first (image, then copy) ---------- */
-.stage { position: relative; }
-.stage-image img {
-  width: 100%; height: auto;
-  /* the floor runs into the room colour instead of ending on a hard edge */
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+/* ---------- the picture and its subtitle ---------- */
+.frame { position: relative; }
+.stage-image img { width: 100%; height: auto; }
+
+.subtitle {
+  position: absolute; z-index: 2;
+  left: 0; right: 0; bottom: 5%;
+  margin: 0 auto; padding: 0 var(--edge);
+  text-align: center;
+  font-weight: 400;
+  font-size: clamp(16px, 4.3vw, 30px);
+  line-height: 1.62;
+}
+.subtitle span {
+  background: rgba(10, 9, 8, 0.86);
+  padding: 0.08em 0.42em 0.12em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 
-.copy { padding: 4px var(--edge) 72px; max-width: 560px; }
-
-.headline {
-  margin: 0;
-  font-weight: 700;
-  font-size: clamp(30px, 7.6vw, 44px);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+/* ---------- bottom strip: what she does, where to go ---------- */
+.strip {
+  display: flex; flex-direction: column; gap: 26px;
+  padding: 28px var(--edge) 56px;
 }
-.headline br { display: none; }
-
-.services {
-  margin: 22px 0 0;
-  font-family: var(--label-font);
-  font-size: 12px; letter-spacing: 0.1em; line-height: 1.6;
-  color: var(--label);
-}
+.services { color: var(--label); line-height: 1.7; }
+.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.actions .key { order: -1; }
 
 .key {
-  display: inline-flex; align-items: center; gap: 12px;
-  margin-top: 36px; padding: 15px 22px 14px;
+  display: inline-block;
+  padding: 14px 20px 13px;
   background: var(--hardware);
   border: 1px solid #3A362F;
-  font-family: var(--label-font);
-  font-size: 13px; letter-spacing: 0.12em;
   color: var(--paper);
+  font-size: 13px;
   transition: background .2s, border-color .2s;
 }
 .key:hover { background: #34302A; border-color: #4A453C; }
-.key:focus-visible, .sprint:focus-visible, .bar a:focus-visible {
-  outline: 2px solid var(--paper); outline-offset: 4px;
-}
-.key-lamp {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--live);
-  box-shadow: 0 0 6px rgba(255, 74, 61, 0.55);
-}
 
 .sprint {
-  display: block; width: fit-content; margin-top: 18px;
   font-size: 15px; color: var(--label);
   border-bottom: 1px solid rgba(156, 149, 138, 0.4);
   padding-bottom: 2px;
@@ -121,30 +120,40 @@ img { display: block; max-width: 100%; }
 }
 .sprint:hover { color: var(--paper); border-color: var(--paper); }
 
-/* ---------- wide screens: full-bleed room, copy in the empty wall to her left ---------- */
+.key:focus-visible, .sprint:focus-visible, .bar a:focus-visible {
+  outline: 2px solid var(--paper); outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .bar { padding: 18px var(--edge); font-size: 10.5px; }
+  .feed { gap: 10px; }
+  .feed-cam, .tc { display: none; }
+  .bar-nav { gap: 14px; }
+  .bar-nav a[href="work.html"] { display: none; } /* the key below leads to the work */
+}
+
+/* ---------- wide screens: the feed fills the screen ---------- */
 @media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
-  .stage { height: 100vh; height: 100svh; overflow: hidden; }
+  .stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+  .frame { position: absolute; inset: 0; }
   .stage-image img {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     object-fit: cover; object-position: 50% 45%;
-    -webkit-mask-image: none; mask-image: none;
   }
-  .copy {
-    position: absolute; z-index: 2;
-    left: var(--edge); top: 19vh;
-    max-width: none; padding: 0;
+  .subtitle { bottom: 104px; font-size: clamp(20px, 1.75vw, 30px); }
+
+  .strip {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 0;
+    flex-direction: row; justify-content: space-between; align-items: center;
+    padding: 0 var(--edge) 28px;
   }
-  .headline { font-size: clamp(30px, 2.65vw, 50px); }
-  .headline br { display: inline; }
+  .actions { flex-direction: row; align-items: center; gap: 28px; }
+  .actions .key { order: 0; }
 }
 
-/* ---------- arrival: copy settles in after the room ---------- */
+/* ---------- arrival: the subtitle cuts in after the picture, like a caption ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .copy > * { opacity: 0; animation: settle .9s cubic-bezier(.22,1,.36,1) forwards; }
-  .headline { animation-delay: .35s; }
-  .services { animation-delay: .55s; }
-  .key      { animation-delay: .7s; }
-  .sprint   { animation-delay: .8s; }
-  @keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .subtitle span { opacity: 0; animation: cue 0s linear .9s forwards; }
+  @keyframes cue { to { opacity: 1; } }
 }

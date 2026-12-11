@@ -17,7 +17,7 @@
 <body class="home">
 
 <header class="bar">
-  <a href="index.html" class="bar-mark">NOMADANAID</a>
+  <p class="feed"><span class="tally" aria-hidden="true"></span><a href="index.html" class="feed-mark">NOMADANAID</a><span class="feed-cam">CAM 1</span><span class="tc" aria-hidden="true">00:00:00:00</span></p>
   <nav class="bar-nav" aria-label="Main">
     <a href="work.html">WORK</a>
     <a href="about.html">ABOUT</a>
@@ -26,22 +26,44 @@
 </header>
 
 <main class="stage">
-  <picture class="stage-image">
-    <source media="(min-aspect-ratio: 3/2) and (min-width: 1000px)"
-            srcset="assets/images/home/diana-control-room-1600.jpg 1600w, assets/images/home/diana-control-room-2560.jpg 2560w"
-            sizes="100vw">
-    <img src="assets/images/home/diana-control-room-mobile.jpg"
-         width="1000" height="1250"
-         alt="Diana Gramada sits under a single lamp in a dark tiled room, smiling at the viewer.">
-  </picture>
+  <div class="frame">
+    <picture class="stage-image">
+      <source media="(min-aspect-ratio: 3/2) and (min-width: 1000px)"
+              srcset="assets/images/home/diana-control-room-1600.jpg 1600w, assets/images/home/diana-control-room-2560.jpg 2560w"
+              sizes="100vw">
+      <img src="assets/images/home/diana-control-room-mobile.jpg"
+           width="1000" height="1250"
+           alt="Diana Gramada sits under a single lamp in a dark tiled room, smiling at the viewer.">
+    </picture>
 
-  <div class="copy">
-    <h1 class="headline">Creative direction<br> and brand systems<br> for brands that refuse<br> to look average.</h1>
+    <h1 class="subtitle"><span>Creative direction and brand systems</span><br><span>for brands that refuse to look average.</span></h1>
+  </div>
+
+  <div class="strip">
     <p class="services">IDENTITY · VISUAL DIRECTION · AI PRODUCTION</p>
-    <a class="key" href="work.html"><span class="key-lamp" aria-hidden="true"></span>SEE THE WORK</a>
-    <a class="sprint" href="contact.html">Or start a Visual Direction Sprint</a>
+    <div class="actions">
+      <a class="sprint" href="contact.html">Or start a Visual Direction Sprint</a>
+      <a class="key" href="work.html">SEE THE WORK</a>
+    </div>
   </div>
 </main>
 
+<script>
+  // PAL timecode, 25 frames per second, counting from the moment the visitor arrives.
+  (function () {
+    var tc = document.querySelector('.tc');
+    if (!tc) return;
+    var start = performance.now();
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function draw(now) {
+      var f = Math.floor((now - start) / 40);
+      var fr = f % 25, s = Math.floor(f / 25) % 60, m = Math.floor(f / 1500) % 60, h = Math.floor(f / 90000);
+      tc.textContent = pad(h) + ':' + pad(m) + ':' + pad(s) + ':' + pad(fr);
+      if (!still) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  })();
+</script>
 </body>
 </html>
