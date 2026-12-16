@@ -121,12 +121,19 @@ b { font-family: var(--machine); font-weight: 500; letter-spacing: .02em; }
 @keyframes drift { to { transform: translate(calc(var(--fx, 0) * -.25), calc(var(--fy, 0) * -.25)); opacity: .55; } }
 .insight { animation: land .01s linear 4.2s both; }
 @keyframes land { from { opacity: 0; } to { opacity: 1; } }
-.moves { margin-top: 20px; border-top: 1px solid var(--line); counter-reset: m; }
-.moves li { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.m-from { color: #8F887D; font-size: .88em; }
-.m-from::before { content: "doubt · "; font-family: var(--machine); font-weight: 500; color: var(--label); }
-.m-to::before { content: "decision · "; font-family: var(--machine); font-weight: 500; color: var(--label); }
-.evidence { margin-top: 18px; font-size: .78em; line-height: 1.5; color: var(--label); }
+/* the thinking: three kinds of text, three treatments
+   lead = her statement (typewriter, large) · she thinks = the buyer's voice, same
+   typewriter and grey as the floating thoughts · so wawa = the decision, in the
+   machine face, bright. Labels appear once, not on every line. */
+.mv-viewer { grid-template-rows: minmax(0, 1fr) auto; }
+.mv-viewer .prompter-text .lead { font-size: clamp(19px, 1.6vw, 25px); line-height: 1.35; margin-bottom: 26px; }
+.moves-head { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  font-family: var(--machine); font-weight: 500; font-size: 12px; letter-spacing: .06em; color: var(--label); }
+.moves li { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.m-from { font-size: .82em; line-height: 1.4; color: #8F887D; }
+.m-to { font-family: var(--machine); font-weight: 500; font-size: .92em; line-height: 1.35; letter-spacing: .01em; color: var(--paper); }
+.source-row { grid-template-columns: 1fr; }
+.source-note p { padding: 38px 22px 18px; font-size: 13px; line-height: 1.5; letter-spacing: -.01em; color: var(--label); }
 @media (prefers-reduced-motion: reduce) { .thoughts li, .insight { animation: none; opacity: .9; } }
 
 /* faults: four warning windows inside program */
@@ -196,6 +203,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--paper); outline
   .thoughts { position: static; display: flex; flex-direction: column; gap: 16px; padding: 56px 18px 120px; }
   .thoughts li { position: static; max-width: 78%; }
   .thoughts li:nth-child(even) { align-self: flex-end; text-align: right; }
+  .moves-head, .moves li { grid-template-columns: 1fr; gap: 6px; }
+  .moves-head span + span { display: none; }
+  .m-to::before { content: "so wawa · "; font-size: .8em; color: var(--label); }
   .fault-grid, .readout { position: static; grid-template-columns: 1fr; grid-template-rows: none; padding-top: 40px; }
   .cg-card { padding-top: 56px; }
   .roll { width: 100%; padding: 56px 18px 24px; }
