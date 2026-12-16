@@ -93,19 +93,10 @@
             <li><b>2.1 to 3.5x</b> return on ad spend</li>
             <li><b>1.5M+</b> impressions</li>
           </ul>
+          <p class="slate-line">Wawa Fresh Cosmetics · creative direction · brand system, voice, paid media, AI film · 2026</p>
         </div>
       </div>
-      <div class="sources">
-        <div class="win slate">
-          <span class="umd">slate</span>
-          <dl>
-            <div><dt>client</dt><dd>Wawa Fresh Cosmetics</dd></div>
-            <div><dt>role</dt><dd>Creative direction</dd></div>
-            <div><dt>scope</dt><dd>Brand system, voice, paid media, AI film</dd></div>
-            <div><dt>year</dt><dd>2026</dd></div>
-          </dl>
-        </div>
-      </div>
+      <div class="sources"></div>
     </div>
   </section>
 
@@ -200,7 +191,7 @@
         </div>
       </div>
       <div class="sources stack">
-        <button class="win src pair" type="button" data-old="[20% off, this weekend only]" data-new="Un cadou, nu o reducere." data-en="A gift, not a discount."><span class="umd">cg 1</span><span class="pair-mini">Un cadou, nu o reducere.</span></button>
+        <button class="win src pair live" type="button" data-old="[20% off, this weekend only]" data-new="Un cadou, nu o reducere." data-en="A gift, not a discount."><span class="umd">cg 1</span><span class="pair-mini">Un cadou, nu o reducere.</span></button>
         <button class="win src pair" type="button" data-old="[Limited stock. Hurry.]" data-new="De ce doar 1.000? Preparat în lot mic. Numerotat cu mâna." data-en="Why only 1,000? Made in a small batch. Numbered by hand."><span class="umd">cg 2</span><span class="pair-mini">De ce doar 1.000?</span></button>
         <button class="win src pair" type="button" data-old="[Instant glow. Miracle results.]" data-new="Trei luni. O singură schimbare." data-en="Three months. One change."><span class="umd">cg 3</span><span class="pair-mini">Trei luni. O singură schimbare.</span></button>
       </div>
@@ -248,12 +239,10 @@
         <div class="prompter-text">
           <p>I directed it, generated the footage with AI, and edited and finished it in Adobe.</p>
           <p>[Three lines on the idea and the process.]</p>
+          <p>[Two process stills to add.]</p>
         </div>
       </div>
-      <div class="sources">
-        <div class="win empty"><span class="umd">vt 1</span><span class="nosig">[process still]</span></div>
-        <div class="win empty"><span class="umd">vt 2</span><span class="nosig">[process still]</span></div>
-      </div>
+      <div class="sources"></div>
     </div>
   </section>
 
@@ -298,9 +287,9 @@
           <p>If your brand has a real reason to exist and no system holding it together, this is the work I do.</p>
         </div>
       </div>
-      <div class="sources">
-        <a class="win out" href="mailto:gramadadiana97@gmail.com?subject=Visual%20Direction%20Sprint"><span class="umd">out 1</span><span class="out-label">start a visual direction sprint</span></a>
-        <a class="win out" href="index.html"><span class="umd">next</span><span class="out-label">ch 02 · films</span></a>
+      <div class="sources exits">
+        <a class="exit-key" href="mailto:gramadadiana97@gmail.com?subject=Visual%20Direction%20Sprint">start a visual direction sprint</a>
+        <a class="exit-next" href="index.html#control">next · ch 02 films</a>
       </div>
     </div>
   </section>
@@ -370,6 +359,13 @@
     tele.addEventListener('mouseleave', function () { paused = false; run(); });
     show(0); setTimeout(run, 2500);
   })();
+
+  // The source already on program carries the tally bar.
+  document.querySelectorAll('.mv').forEach(function (mv) {
+    var img = mv.querySelector('.pgm img.pgm-media'); if (!img) return;
+    var on = img.getAttribute('src');
+    mv.querySelectorAll('.src[data-img]').forEach(function (b) { if (b.dataset.img === on && !mv.querySelector('.src.live')) b.classList.add('live'); });
+  });
 
   // Sources: a click cuts that source to program. A cut, not a dissolve.
   document.querySelectorAll('.src').forEach(function (b) {

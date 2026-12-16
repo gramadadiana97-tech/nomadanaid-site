@@ -228,3 +228,53 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--paper); outline
   .key { min-width: 64px; }
   .key span { display: none; }
 }
+
+/* ---------- no boxes inside the windows ----------
+   Only two pieces of equipment carry a frame: the program window (red = on air)
+   and the thinking window. Everything else sits straight on black, the way
+   broadcast graphics sit on a picture. */
+.sources > .win, .src { border: 0; background: transparent; }
+.src .umd { display: none; }
+.src img { opacity: .55; }
+.src:hover img, .src:focus-visible img, .src.live img { opacity: 1; }
+.src:hover, .src:focus-visible { border: 0; }
+.src.live::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--live); }
+
+.fault-grid { gap: 0; padding: 48px clamp(20px, 3vw, 56px) 24px; }
+.fault-grid li { border: 0; background: none; padding: 24px clamp(10px, 2vw, 32px) 24px 0; }
+.fault-grid li .umd { position: static; display: inline-block; background: none; padding: 0; color: var(--label); margin-bottom: 14px; }
+
+.readout { gap: 0; padding: 56px clamp(20px, 4vw, 72px) 30px; }
+.readout li { border: 0; background: none; padding: 20px 20px 20px 0; }
+
+.sources.stack { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 6px; }
+.pair { display: block; padding: 12px 0; text-align: left; }
+.pair-mini { text-align: left; font-size: 17px; opacity: .45; }
+.pair:hover .pair-mini { opacity: .8; }
+.pair.live .pair-mini { opacity: 1; }
+.pair.live::after { left: 0; right: auto; width: 34px; bottom: 4px; }
+
+.slate-line { margin-top: 26px; font-family: var(--machine); font-weight: 500; font-size: 13px; line-height: 1.6; letter-spacing: .03em; color: var(--label); }
+
+.roll { text-align: center; }
+.roll div { display: block; padding: 14px 0; border: 0; }
+.roll div:first-child { border: 0; }
+.roll dt { font-size: 13px; }
+.roll dd { text-align: center; margin-top: 6px; font-size: clamp(20px, 1.9vw, 28px); }
+
+.sources.exits { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; padding: 0 clamp(16px, 2vw, 30px); }
+.exit-key {
+  display: inline-block; padding: 15px 22px 14px; background: var(--hardware); border: 1px solid #3A362F; border-bottom-width: 3px;
+  font-family: var(--machine); font-weight: 700; font-size: 16px; letter-spacing: .03em; color: var(--paper);
+}
+.exit-key:hover, .exit-key:focus-visible { background: var(--live); border-color: #C93A2F; color: #0E0D0B; }
+.exit-next { font-family: var(--machine); font-weight: 500; font-size: 18px; letter-spacing: .03em; color: var(--label); }
+.exit-next:hover { color: var(--paper); }
+
+@media (max-width: 899px), (max-height: 599px) {
+  .sources.exits { padding: 24px 18px 40px; }
+  .sources.stack { padding: 12px 18px; }
+  .roll dd { text-align: center; }
+}
+.facts, .facts li { border: 0; }
+.facts li { padding: 6px 0; }
