@@ -18,7 +18,7 @@
 <body class="home">
 
 <header class="bar">
-  <p class="feed"><span class="tally" aria-hidden="true"></span><a href="index.html" class="feed-mark"><img src="assets/images/nomadanaid-logo-paper.png" alt="Nomadanaid" width="1151" height="137"></a><span class="feed-cam">cam 1</span><span class="tc" aria-hidden="true">00:00:00:00</span></p>
+  <p class="feed"><span class="tally" aria-hidden="true"></span><a href="index.html" class="feed-mark"><img src="assets/images/nomadanaid-logo-paper.png" alt="Nomadanaid" width="1151" height="137"></a><span class="feed-cam">cam 1</span><span class="tc">live from italy</span></p>
   <nav class="bar-nav" aria-label="Main">
     <a href="#control" data-enter>work</a>
     <a href="mailto:gramadadiana97@gmail.com">contact</a>
@@ -74,6 +74,8 @@
     </span>
   </div>
 
+  <p class="origin">Before design, I coordinated TV productions and designed sets. This is the room I learned in.</p>
+
   <nav class="ch-strip" aria-label="Channels">
     <span class="sw-label">tune</span>
     <a class="ch-key" href="wawa.html" data-ch="01">01<span>brands</span></a>
@@ -84,22 +86,6 @@
 </section>
 
 <script src="js/control.js" defer></script>
-<script>
-  // PAL timecode, 25 frames per second, counting from the moment the visitor arrives.
-  (function () {
-    var tc = document.querySelector('.tc');
-    if (!tc) return;
-    var start = performance.now();
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
-    function draw(now) {
-      var f = Math.floor((now - start) / 40);
-      var fr = f % 25, s = Math.floor(f / 25) % 60, m = Math.floor(f / 1500) % 60, h = Math.floor(f / 90000);
-      tc.textContent = pad(h) + ':' + pad(m) + ':' + pad(s) + ':' + pad(fr);
-      if (!still) requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
-  })();
-</script>
+<script src="js/live.js" defer></script>
 </body>
 </html>

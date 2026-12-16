@@ -64,6 +64,14 @@ a.ch-key:hover, a.ch-key:focus-visible { background: #FF4A3D; border-color: #C93
 a.ch-key:hover span, a.ch-key:focus-visible span { color: #3A120E; }
 .ch-key.off { opacity: .55; }
 
+/* why a control room: one line, the human voice, bottom left */
+.origin {
+  position: absolute; z-index: 3; left: var(--edge); bottom: 92px; max-width: 34ch; margin: 0;
+  font-family: var(--paper-font); font-size: clamp(17px, 1.4vw, 22px); line-height: 1.45; letter-spacing: -.02em; color: #CFC9BE;
+}
+.control.powering:not(.ready) .origin { opacity: 0; }
+.control .origin { transition: opacity .6s .3s; }
+
 /* ---------- the transition ---------- */
 body.leaving .subtitle, body.leaving .strip, body.leaving .bar-nav { opacity: 0; transition: opacity .2s; }
 body.leaving .stage-image img { filter: brightness(0); transition: filter .7s ease-in; }
@@ -91,6 +99,9 @@ body.in-control .feed-cam::before { content: "control room · "; }
   .ch-strip { flex-direction: column; align-items: stretch; padding: 16px var(--edge) 28px; gap: 8px; }
   .sw-label { padding: 0 0 4px; }
   .ch-key { height: 52px; }
+  .origin { position: static; margin: calc(64px + 117vw) var(--edge) 0; }
+  .ch-strip { position: static; }
+  .control { overflow-y: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

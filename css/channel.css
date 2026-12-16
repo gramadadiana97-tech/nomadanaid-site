@@ -49,7 +49,7 @@ b { font-family: var(--machine); font-weight: 500; letter-spacing: .02em; }
 .tally { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 5px rgba(255,74,61,.6); }
 .bar-right { display: flex; align-items: center; gap: 24px; color: var(--label); white-space: nowrap; }
 .bar-right a:hover { color: var(--paper); }
-.tc { font-variant-numeric: tabular-nums; min-width: 11ch; }
+.tc { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ---------- one segment = one multiviewer screen ---------- */
 .seg { height: 100vh; height: 100svh; padding: var(--top) 0 var(--bottom); }

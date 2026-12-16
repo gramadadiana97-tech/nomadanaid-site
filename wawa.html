@@ -7,6 +7,7 @@
 <meta name="description" content="Wawa Fresh Cosmetics: the brand system, voice and three paid campaigns Diana Gramada directed. 2.1 to 3.5x return on ad spend, 1.5M+ impressions.">
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="css/channel.css">
+<script src="js/live.js" defer></script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -21,7 +22,7 @@
     <a href="index.html" class="feed-mark"><img src="assets/images/nomadanaid-logo-paper.png" alt="Nomadanaid, back to the control room" width="1151" height="137"></a>
     <span class="feed-ch">ch 01 · brands · wawa fresh cosmetics</span>
   </p>
-  <p class="bar-right"><span class="tc" aria-hidden="true">00:00:00:00</span><a href="index.html">control room</a></p>
+  <p class="bar-right"><span class="tc">live from italy</span><a href="index.html">control room</a></p>
 </header>
 
 <main class="reel">
@@ -315,15 +316,6 @@
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // PAL timecode, 25 frames per second, from arrival.
-  var tc = document.querySelector('.tc'), t0 = performance.now();
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function draw(now) {
-    var f = Math.floor((now - t0) / 40);
-    tc.textContent = pad(Math.floor(f / 90000)) + ':' + pad(Math.floor(f / 1500) % 60) + ':' + pad(Math.floor(f / 25) % 60) + ':' + pad(f % 25);
-    if (!still) requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
   if (still) { var v = document.querySelector('#s01 video'); if (v) { v.removeAttribute('autoplay'); v.pause(); } }
 
   // Switcher: the key of the segment on screen is lit.
