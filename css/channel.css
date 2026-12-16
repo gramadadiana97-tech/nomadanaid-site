@@ -140,8 +140,7 @@ b { font-family: var(--machine); font-weight: 500; letter-spacing: .02em; }
 .thoughts li { transition: color .5s; }
 .thoughts.focus li { color: #4E4A43; }
 .thoughts.focus li.lit { color: var(--paper); }
-.source-row { grid-template-columns: 1fr; }
-.source-note p { padding: 38px 22px 18px; font-size: 13px; line-height: 1.5; letter-spacing: -.01em; color: var(--label); }
+.cue-ref { margin-top: 22px; max-width: 40ch; font-family: var(--machine); font-weight: 400; font-size: 13px; line-height: 1.5; letter-spacing: .02em; color: var(--label); }
 @media (prefers-reduced-motion: reduce) { .thoughts li, .insight { animation: none; opacity: .9; } .cue { transition: none; } }
 
 /* faults: four warning windows inside program */
