@@ -42,18 +42,31 @@
         </ul>
         <p class="sub insight"><span>She doesn't need convincing.</span><br><span>She needs proof she can check.</span></p>
       </div>
-      <div class="win prompter">
-        <span class="umd">prompter · the thinking</span>
-        <div class="prompter-text">
-          <p class="lead">The buyer has read too many labels. A louder promise only confirms her doubt.</p>
-          <p class="moves-head"><span>she thinks</span><span>so wawa</span></p>
-          <ol class="moves">
-            <li><span class="m-from">"Promises. Again."</span><span class="m-to">plain claims: what is inside, how much, for how long</span></li>
-            <li><span class="m-from">"A discount means the price was never real."</span><span class="m-to">a gift, never a discount</span></li>
-            <li><span class="m-from">"Who is behind this?"</span><span class="m-to">the founder, her son, the reason it exists</span></li>
-            <li><span class="m-from">"It's mass produced."</span><span class="m-to">1,000 numbered bottles, weekly batches</span></li>
-          </ol>
-        </div>
+      <div class="win prompter tele" tabindex="0" aria-label="Prompter: her doubts and the decisions they caused">
+        <span class="umd">prompter</span>
+        <span class="cue-count" aria-hidden="true">cue 1 / 5</span>
+        <ol class="tele-roll">
+          <li class="cue on" data-link="">
+            <p class="cue-a">The buyer has read too many labels.</p>
+            <p class="cue-b">A louder promise only confirms her doubt.</p>
+          </li>
+          <li class="cue" data-link="0,2">
+            <p class="cue-a">"Another miracle serum. Glow, again."</p>
+            <p class="cue-b">Plain claims. What is inside, how much, for how long.</p>
+          </li>
+          <li class="cue" data-link="1">
+            <p class="cue-a">"If it worked, why is it always on sale?"</p>
+            <p class="cue-b">A gift. Never a discount.</p>
+          </li>
+          <li class="cue" data-link="3,6">
+            <p class="cue-a">"Who actually makes this?"</p>
+            <p class="cue-b">The founder, her son, the reason it exists.</p>
+          </li>
+          <li class="cue" data-link="4,5">
+            <p class="cue-a">"I've read this label before."</p>
+            <p class="cue-b">1,000 numbered bottles, made in weekly batches.</p>
+          </li>
+        </ol>
       </div>
       <div class="sources source-row">
         <div class="win source-note">
@@ -338,6 +351,28 @@
     });
   }, { threshold: 0.55 });
   document.querySelectorAll('.seg').forEach(function (s) { io.observe(s); });
+
+  // Prompter: one cue at a time, like a real teleprompter. The thought it answers lights up on the left.
+  (function () {
+    var tele = document.querySelector('.tele'); if (!tele) return;
+    var cues = tele.querySelectorAll('.cue'), count = tele.querySelector('.cue-count');
+    var thoughts = document.querySelectorAll('#s00 .thoughts li'), list = document.querySelector('#s00 .thoughts');
+    var i = 0, timer = null, paused = false;
+    function show(n) {
+      cues.forEach(function (c, k) { c.classList.toggle('on', k === n); c.classList.toggle('past', k < n); });
+      count.textContent = 'cue ' + (n + 1) + ' / ' + cues.length;
+      var link = cues[n].dataset.link ? cues[n].dataset.link.split(',').map(Number) : [];
+      thoughts.forEach(function (t, k) { t.classList.toggle('lit', link.indexOf(k) > -1); });
+      list.classList.toggle('focus', link.length > 0);
+    }
+    function next() { i = (i + 1) % cues.length; show(i); }
+    function run() { clearInterval(timer); if (!still && !paused) timer = setInterval(next, 5200); }
+    tele.addEventListener('click', function () { next(); run(); });
+    tele.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); run(); } });
+    tele.addEventListener('mouseenter', function () { paused = true; clearInterval(timer); });
+    tele.addEventListener('mouseleave', function () { paused = false; run(); });
+    show(0); setTimeout(run, 2500);
+  })();
 
   // Sources: a click cuts that source to program. A cut, not a dissolve.
   document.querySelectorAll('.src').forEach(function (b) {
