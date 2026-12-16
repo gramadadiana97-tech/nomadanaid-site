@@ -109,6 +109,26 @@ b { font-family: var(--machine); font-weight: 500; letter-spacing: .02em; }
 .out-label { font-family: var(--machine); font-weight: 700; font-size: clamp(16px, 1.4vw, 21px); letter-spacing: .03em; }
 .out:hover, .out:focus-visible { border-color: var(--paper); background: #15130F; }
 
+/* 00 the viewer: her doubts drift into the frame, then the insight lands */
+.viewer { background: radial-gradient(ellipse at 50% 55%, #15130F 0%, #050505 70%); }
+.thoughts { position: absolute; inset: 0; }
+.thoughts li {
+  position: absolute; left: var(--x); top: var(--y); max-width: 34%;
+  font-size: calc(clamp(15px, 1.35vw, 22px) * var(--s, 1)); line-height: 1.3; letter-spacing: -.02em; color: #BDB6AA;
+  animation: arrive 1.6s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both, drift 9s ease-in-out calc(var(--d, 0s) + 1.6s) infinite alternate;
+}
+@keyframes arrive { from { opacity: 0; filter: blur(6px); transform: translate(var(--fx, 0), var(--fy, 0)); } to { opacity: .9; filter: blur(0); transform: none; } }
+@keyframes drift { to { transform: translate(calc(var(--fx, 0) * -.25), calc(var(--fy, 0) * -.25)); opacity: .55; } }
+.insight { animation: land .01s linear 4.2s both; }
+@keyframes land { from { opacity: 0; } to { opacity: 1; } }
+.moves { margin-top: 20px; border-top: 1px solid var(--line); counter-reset: m; }
+.moves li { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.m-from { color: #8F887D; font-size: .88em; }
+.m-from::before { content: "doubt · "; font-family: var(--machine); font-weight: 500; color: var(--label); }
+.m-to::before { content: "decision · "; font-family: var(--machine); font-weight: 500; color: var(--label); }
+.evidence { margin-top: 18px; font-size: .78em; line-height: 1.5; color: var(--label); }
+@media (prefers-reduced-motion: reduce) { .thoughts li, .insight { animation: none; opacity: .9; } }
+
 /* faults: four warning windows inside program */
 .fault-grid { position: absolute; inset: 0; padding: 40px 6px 6px; display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .fault-grid li { position: relative; border: 1px solid var(--line); background: var(--panel); padding: 46px clamp(18px, 2vw, 34px) 20px; display: flex; flex-direction: column; justify-content: center; }
@@ -172,6 +192,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--paper); outline
   .pgm { aspect-ratio: 4 / 3; }
   .pgm:has(video) { aspect-ratio: 16 / 11; }
   .pgm.faults, .pgm.cg { aspect-ratio: auto; }
+  .pgm.viewer { aspect-ratio: auto; }
+  .thoughts { position: static; display: flex; flex-direction: column; gap: 16px; padding: 56px 18px 120px; }
+  .thoughts li { position: static; max-width: 78%; }
+  .thoughts li:nth-child(even) { align-self: flex-end; text-align: right; }
   .fault-grid, .readout { position: static; grid-template-columns: 1fr; grid-template-rows: none; padding-top: 40px; }
   .cg-card { padding-top: 56px; }
   .roll { width: 100%; padding: 56px 18px 24px; }

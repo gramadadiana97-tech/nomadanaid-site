@@ -1,0 +1,100 @@
+/* NOMADANAID · page 1 to control room, control room to channel.
+   No libraries. Every step has a reduced-motion path. */
+(function () {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body;
+  var control = document.getElementById('control');
+  var room = control.querySelector('.room');
+  var covers = control.querySelector('.covers');
+
+  // every screen on the wall, in percent of the plate (2720 x 1536)
+  var cols = [[768, 921], [971, 1127], [1178, 1336], [1388, 1546], [1599, 1757], [1809, 1965]];
+  var rows = [[390, 506], [557, 674], [725, 843], [895, 1013]];
+  var W = 2720, H = 1536, coverEls = [];
+  rows.forEach(function (r) {
+    cols.forEach(function (c) {
+      var d = document.createElement('i');
+      d.className = 'cover';
+      d.style.left = (c[0] - 4) / W * 100 + '%';
+      d.style.top = (r[0] - 4) / H * 100 + '%';
+      d.style.width = (c[1] - c[0] + 8) / W * 100 + '%';
+      d.style.height = (r[1] - r[0] + 8) / H * 100 + '%';
+      covers.appendChild(d); coverEls.push(d);
+    });
+  });
+
+  var wide = function () { return window.matchMedia('(min-aspect-ratio: 1/1)').matches; };
+  var ZOOM = 1.28;
+
+  function playChannels() {
+    control.querySelectorAll('.ch video').forEach(function (v) {
+      v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+
+  function showControl(instant) {
+    body.classList.add('in-control');
+    control.hidden = false;
+    if (location.hash !== '#control') history.replaceState(null, '', '#control');
+    if (instant || still) {
+      room.style.setProperty('--zoom', wide() ? ZOOM : 1);
+      control.classList.add('ready');
+      playChannels();
+      return;
+    }
+    // lamp down, all screens dark
+    room.style.setProperty('--lamp', .25);
+    room.style.setProperty('--zoom', 1);
+    coverEls.forEach(function (c) { c.style.opacity = 1; });
+    control.classList.add('powering');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        room.style.setProperty('--lamp', 1);
+        if (wide()) room.style.setProperty('--zoom', ZOOM);
+        // the tiles switch on one by one, in a shuffled order
+        var order = coverEls.slice().sort(function () { return Math.random() - .5; });
+        order.forEach(function (c, i) { setTimeout(function () { c.style.opacity = 0; }, 450 + i * 38); });
+        setTimeout(function () { control.classList.add('ready'); playChannels(); }, 450 + order.length * 38 + 120);
+      });
+    });
+  }
+
+  function enter(e) {
+    if (e) e.preventDefault();
+    if (still) { showControl(true); return; }
+    body.classList.add('leaving');
+    setTimeout(function () { showControl(false); }, 750);
+  }
+
+  document.querySelectorAll('[data-enter]').forEach(function (a) { a.addEventListener('click', enter); });
+  if (location.hash === '#control') showControl(true);
+
+  // tuning in: push into the screen, then cut to the channel
+  function tune(e) {
+    var href = this.getAttribute('href');
+    if (still) return;              // plain navigation
+    e.preventDefault();
+    var screen = control.querySelector('.ch[data-ch="' + this.dataset.ch + '"]');
+    var rr = room.getBoundingClientRect(), sr = screen.getBoundingClientRect();
+    var z = parseFloat(getComputedStyle(room).getPropertyValue('--zoom')) || 1;
+    var ox = rr.left + rr.width * .5, oy = rr.top + rr.height * .46;           // the transform origin on screen
+    var sx = sr.left + sr.width / 2, sy = sr.top + sr.height / 2;              // the screen's centre now
+    var Z = Math.min(window.innerWidth / (sr.width / z), window.innerHeight / (sr.height / z)) * 1.05;
+    var tx = window.innerWidth / 2 - ox - (sx - ox) * Z / z;
+    var ty = window.innerHeight / 2 - oy - (sy - oy) * Z / z;
+    control.classList.add('tuning');
+    room.style.setProperty('--tx', tx + 'px');
+    room.style.setProperty('--ty', ty + 'px');
+    room.style.setProperty('--zoom', Z);
+    setTimeout(function () { location.href = href + '#s00'; }, 720);
+  }
+  control.querySelectorAll('a.ch, a.ch-key').forEach(function (a) { a.addEventListener('click', tune); });
+
+  // back from a channel page with the browser button: show the room as it was
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted && location.hash === '#control') {
+      control.classList.remove('tuning'); room.style.setProperty('--tx', '0px'); room.style.setProperty('--ty', '0px');
+      room.style.setProperty('--zoom', wide() ? ZOOM : 1);
+    }
+  });
+})();
