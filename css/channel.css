@@ -286,3 +286,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--paper); outline
 }
 .facts, .facts li { border: 0; }
 .facts li { padding: 6px 0; }
+
+/* the one link out of a channel page: plain, underlined, never a button */
+.case-link { color: var(--paper); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.case-link:hover, .case-link:focus-visible { color: var(--live); }
