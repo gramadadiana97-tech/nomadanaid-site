@@ -59,11 +59,32 @@
     });
   }
 
+  // the turn video: used only when the file exists, so the page works before it is made
+  var turn = document.querySelector('.turn'), hasTurn = false;
+  var TURN_SRC = window.matchMedia('(min-aspect-ratio: 3/2) and (min-width: 1000px)').matches ? 'assets/video/turn.mp4' : 'assets/video/turn-mobile.mp4';
+  if (turn && !still) {
+    fetch(TURN_SRC, { method: 'HEAD' }).then(function (r) {
+      if (r.ok) { hasTurn = true; turn.src = TURN_SRC; turn.preload = 'auto'; }
+    }).catch(function () {});
+  }
+
+  function lampDown() {
+    body.classList.add('leaving');
+    setTimeout(function () { showControl(false); }, 750);
+  }
+
   function enter(e) {
     if (e) e.preventDefault();
     if (still) { showControl(true); return; }
-    body.classList.add('leaving');
-    setTimeout(function () { showControl(false); }, 750);
+    if (hasTurn) {
+      body.classList.add('turning');          // subtitle and keys cut, the clean frame comes up
+      var go = function () { turn.removeEventListener('ended', go); lampDown(); };
+      turn.addEventListener('ended', go);
+      setTimeout(function () { var p = turn.play(); if (p && p.catch) p.catch(go); }, 250);
+      setTimeout(function () { if (!body.classList.contains('leaving')) go(); }, 12000); // never get stuck
+      return;
+    }
+    lampDown();
   }
 
   document.querySelectorAll('[data-enter]').forEach(function (a) { a.addEventListener('click', enter); });

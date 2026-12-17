@@ -72,6 +72,15 @@ a.ch-key:hover span, a.ch-key:focus-visible span { color: #3A120E; }
 .control.powering:not(.ready) .origin { opacity: 0; }
 .control .origin { transition: opacity .6s .3s; }
 
+/* the turn video sits exactly over the page-1 picture */
+.turn { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; opacity: 0; pointer-events: none; z-index: 1; transition: opacity .25s; }
+body.turning .turn { opacity: 1; }
+body.turning .subtitle, body.turning .strip, body.turning .bar-nav { opacity: 0; transition: opacity .2s; }
+body.leaving .turn { filter: brightness(0); transition: filter .7s ease-in; }
+@media not all and (min-aspect-ratio: 3/2) and (min-width: 1000px) {
+  .turn { height: auto; aspect-ratio: 4 / 5; inset: 0 0 auto 0; }
+}
+
 /* ---------- the transition ---------- */
 body.leaving .subtitle, body.leaving .strip, body.leaving .bar-nav { opacity: 0; transition: opacity .2s; }
 body.leaving .stage-image img { filter: brightness(0); transition: filter .7s ease-in; }
