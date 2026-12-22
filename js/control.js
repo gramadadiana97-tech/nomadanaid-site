@@ -40,9 +40,9 @@
       // the room fades in while the camera is still moving, so page 1 and the wall read as one push
       control.style.opacity = 0;
       void control.offsetWidth;
-      control.style.transition = 'opacity .6s ease-out';
+      control.style.transition = 'opacity .7s ease-out';
       control.style.opacity = 1;
-      setTimeout(function () { body.classList.add('in-control'); control.style.transition = ''; }, 650);
+      setTimeout(function () { body.classList.add('in-control'); control.style.transition = ''; }, 750);
     }
     if (location.hash !== '#control') history.replaceState(null, '', '#control');
     if (instant || still) {
@@ -53,12 +53,14 @@
     }
     // lamp down, all screens dark
     room.style.setProperty('--lamp', .55);
-    room.style.setProperty('--zoom', .94);
+    room.style.setProperty('--zoom', .9);
+    room.style.setProperty('--ty', '-14vh');   // the wall arrives from above: the camera is still tilting up
     coverEls.forEach(function (c) { c.style.opacity = 1; });
     control.classList.add('powering');
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         room.style.setProperty('--lamp', 1);
+        room.style.setProperty('--ty', '0px');
         if (wide()) room.style.setProperty('--zoom', ZOOM);
         // the tiles switch on one by one, in a shuffled order
         var order = coverEls.slice().sort(function () { return Math.random() - .5; });
@@ -80,12 +82,16 @@
   // the camera pushes past Diana into the wall behind her; the wall becomes the monitors
   function lampDown() {
     body.classList.add('leaving');
-    setTimeout(function () { showControl(false); }, 520);
+    setTimeout(function () { showControl(false); }, 900);
   }
 
   function enter(e) {
     if (e) e.preventDefault();
-    if (still) { showControl(true); return; }
+    if (still) {   // reduced motion: no camera move, only a short dissolve
+      control.style.opacity = 0; showControl(true); void control.offsetWidth;
+      control.style.transition = 'opacity .5s ease-out'; control.style.opacity = 1;
+      return;
+    }
     if (hasTurn) {
       body.classList.add('turning');          // subtitle and keys cut, the clean frame comes up
       var go = function () { turn.removeEventListener('ended', go); lampDown(); };
