@@ -154,3 +154,8 @@ p { margin: 0; }
   .subtitle span { opacity: 0; animation: cue 0s linear .9s forwards; }
   @keyframes cue { to { opacity: 1; } }
 }
+
+/* the countdown: the key fills red while page 1 holds, then the room takes over by itself */
+.strip .key { position: relative; overflow: hidden; isolation: isolate; }
+.strip .key::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FF4A3D; transform: scaleX(0); transform-origin: left center; transition: transform .25s ease-out; }
+body.counting .strip .key::before { transform: scaleX(1); transition: transform var(--hold, 5200ms) linear; }

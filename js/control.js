@@ -104,6 +104,31 @@
   }
 
   document.querySelectorAll('[data-enter]').forEach(function (a) { a.addEventListener('click', enter); });
+
+  // nobody has to press anything: page 1 holds for a few seconds, the "see the work" key fills like a countdown,
+  // then the camera moves into the control room on its own. Hovering or focusing the sprint link, or leaving the tab, stops it.
+  var HOLD = 5200, key = document.querySelector('.strip .key[data-enter]'), timer = null, left = HOLD, started = 0;
+  function cancelCue() { if (timer) { clearTimeout(timer); timer = null; } body.classList.remove('counting'); }
+  function startCue() {
+    if (timer || body.classList.contains('leaving') || body.classList.contains('in-control')) return;
+    body.style.setProperty('--hold', left + 'ms');
+    void body.offsetWidth; body.classList.add('counting'); started = Date.now();
+    timer = setTimeout(function () { timer = null; try { sessionStorage.setItem('autocut', '1'); } catch (e) {} enter(); }, left);
+  }
+  var seen = false; try { seen = sessionStorage.getItem('autocut') === '1'; } catch (e) {}
+  if (key && !location.hash && !seen) {
+    var go = function () { if (document.visibilityState === 'visible') setTimeout(startCue, 600); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden' && timer) { left = HOLD; cancelCue(); }
+      else if (document.visibilityState === 'visible' && !seen) startCue();
+    });
+    document.querySelectorAll('.sprint, .bar a, .bar-nav a').forEach(function (a) {
+      a.addEventListener('mouseenter', function () { seen = true; cancelCue(); });
+      a.addEventListener('focus', function () { seen = true; cancelCue(); });
+    });
+    key.addEventListener('click', cancelCue);
+  }
   if (location.hash === '#control') showControl(true);
 
   // tuning in: push into the screen, then cut to the channel
