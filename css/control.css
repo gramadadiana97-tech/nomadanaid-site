@@ -60,6 +60,12 @@ a.ch:hover, a.ch:focus-visible { outline: .14cqw solid #EEEAE2; outline-offset: 
   font-family: var(--label-font); font-weight: 700; font-size: 16px; letter-spacing: .03em; color: #EEEAE2;
 }
 .ch-key span { font-weight: 500; font-size: 14px; color: #9C958A; }
+button.ch-key { cursor: pointer; }
+.ch-key.on { background: #FF4A3D; border-color: #C93A2F; color: #0E0D0B; }
+.ch-key.on span { color: #3A120E; }
+.ch.empty { opacity: .35; }
+.ch.cut { animation: flick .45s steps(1, end) both; }
+button.ch-key:hover:not(.on), button.ch-key:focus-visible:not(.on) { border-color: #9C958A; }
 a.ch-key:hover, a.ch-key:focus-visible { background: #FF4A3D; border-color: #C93A2F; color: #0E0D0B; }
 a.ch-key:hover span, a.ch-key:focus-visible span { color: #3A120E; }
 .ch-key.off { opacity: .55; }

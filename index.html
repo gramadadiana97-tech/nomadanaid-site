@@ -58,32 +58,31 @@
          width="2720" height="1536" alt="A dark tiled room. A wall of old television monitors, four of them live.">
     <div class="covers" aria-hidden="true"></div>
 
-    <a class="ch" href="wawa.html" data-ch="01" style="left:28.235%;top:36.263%;width:5.625%;height:7.617%">
+    <!-- the four live monitors. They show whichever bus is taken on the strip below (js/control.js, BUSES). -->
+    <a class="ch" href="wawa.html" data-slot="1" data-ch="01.1" style="left:28.235%;top:36.263%;width:5.625%;height:7.617%">
       <video muted loop playsinline preload="none" poster="assets/images/wawa/wawa-coldopen-poster.jpg"><source src="assets/video/ch01-brands-loop.mp4" type="video/mp4"></video>
-      <span class="ch-label"><span class="ch-n">01</span> brands</span>
+      <span class="ch-label"><span class="ch-n">01.1</span> wawa</span>
     </a>
-    <span class="ch pending" data-ch="02" style="left:35.699%;top:25.391%;width:5.735%;height:7.552%" aria-disabled="true">
-      <video muted loop playsinline preload="none"><source src="assets/video/ch02-films-loop.mp4" type="video/mp4"></video>
-      <span class="ch-label"><span class="ch-n">02</span> films</span>
+    <span class="ch pending nosignal" data-slot="2" data-ch="01.2" style="left:35.699%;top:25.391%;width:5.735%;height:7.552%" aria-disabled="true">
+      <span class="ch-static">no signal</span><span class="ch-label"><span class="ch-n">01.2</span> nerv</span>
     </span>
-    <span class="ch pending nosignal" data-ch="03" style="left:58.787%;top:25.391%;width:5.809%;height:7.552%" aria-disabled="true">
-      <span class="ch-static">no signal</span>
-      <span class="ch-label"><span class="ch-n">03</span> systems</span>
+    <span class="ch pending nosignal" data-slot="3" data-ch="01.3" style="left:58.787%;top:25.391%;width:5.809%;height:7.552%" aria-disabled="true">
+      <span class="ch-static">no signal</span><span class="ch-label"><span class="ch-n">01.3</span> sod</span>
     </span>
-    <span class="ch pending" data-ch="04" style="left:66.507%;top:36.263%;width:5.735%;height:7.617%" aria-disabled="true">
-      <img src="assets/images/control/ch04-field-notes.jpg" alt="" loading="lazy">
-      <span class="ch-label"><span class="ch-n">04</span> field notes</span>
+    <span class="ch pending nosignal" data-slot="4" data-ch="01.4" style="left:66.507%;top:36.263%;width:5.735%;height:7.617%" aria-disabled="true">
+      <span class="ch-static">no signal</span><span class="ch-label"><span class="ch-n">01.4</span> corporate design</span>
     </span>
   </div>
 
   <p class="origin">Before design, I coordinated TV productions and designed sets. This is the room I learned in.</p>
 
   <nav class="ch-strip" aria-label="Channels">
-    <span class="sw-label">tune</span>
-    <a class="ch-key" href="wawa.html" data-ch="01">01<span>brands</span></a>
-    <span class="ch-key off" aria-disabled="true">02<span>films · in production</span></span>
-    <span class="ch-key off" aria-disabled="true">03<span>systems · in production</span></span>
-    <span class="ch-key off" aria-disabled="true">04<span>field notes · in production</span></span>
+    <span class="sw-label">bus</span>
+    <button class="ch-key on" type="button" data-bus="01" aria-pressed="true">01<span>brands</span></button>
+    <button class="ch-key" type="button" data-bus="02" aria-pressed="false">02<span>agency</span></button>
+    <button class="ch-key" type="button" data-bus="03" aria-pressed="false">03<span>systems · ai workflows</span></button>
+    <button class="ch-key" type="button" data-bus="04" aria-pressed="false">04<span>ai short films</span></button>
+    <span class="ch-key off" aria-disabled="true">05<span>about me · in production</span></span>
   </nav>
 </section>
 
