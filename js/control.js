@@ -33,8 +33,17 @@
   }
 
   function showControl(instant) {
-    body.classList.add('in-control');
+    if (!(instant || still)) control.classList.add('powering');
     control.hidden = false;
+    if (instant || still) body.classList.add('in-control');
+    else {
+      // the room fades in while the camera is still moving, so page 1 and the wall read as one push
+      control.style.opacity = 0;
+      void control.offsetWidth;
+      control.style.transition = 'opacity .6s ease-out';
+      control.style.opacity = 1;
+      setTimeout(function () { body.classList.add('in-control'); control.style.transition = ''; }, 650);
+    }
     if (location.hash !== '#control') history.replaceState(null, '', '#control');
     if (instant || still) {
       room.style.setProperty('--zoom', wide() ? ZOOM : 1);
@@ -43,8 +52,8 @@
       return;
     }
     // lamp down, all screens dark
-    room.style.setProperty('--lamp', .25);
-    room.style.setProperty('--zoom', 1);
+    room.style.setProperty('--lamp', .55);
+    room.style.setProperty('--zoom', .94);
     coverEls.forEach(function (c) { c.style.opacity = 1; });
     control.classList.add('powering');
     requestAnimationFrame(function () {
@@ -68,9 +77,10 @@
     }).catch(function () {});
   }
 
+  // the camera pushes past Diana into the wall behind her; the wall becomes the monitors
   function lampDown() {
     body.classList.add('leaving');
-    setTimeout(function () { showControl(false); }, 750);
+    setTimeout(function () { showControl(false); }, 520);
   }
 
   function enter(e) {
