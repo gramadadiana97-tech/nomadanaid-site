@@ -113,46 +113,18 @@
     var a = e.target.closest('a.ch'); if (a) tune.call(a, e);
   });
 
-  // the strip is a router: each key takes a bus, and the four monitors show its sources
-  var BUSES = {
-    '01': [ { n: '01.1', t: 'wawa', href: 'wawa.html', video: 'assets/video/ch01-brands-loop.mp4', poster: 'assets/images/wawa/wawa-coldopen-poster.jpg' },
-            { n: '01.2', t: 'nerv' }, { n: '01.3', t: 'sod' }, { n: '01.4', t: 'corporate design' } ],
-    '02': [ { n: '02.1', t: 'brandskin' } ],
-    '03': [ { n: '03.1', t: 'nerv · image + video' }, { n: '03.2', t: 'corporate design' } ],
-    '04': [ { n: '04.1', t: 'the restoration', href: 'wawa.html#s11', video: 'assets/video/ch04-restoration-loop.mp4', poster: 'assets/images/control/ch04-restoration-poster.jpg' },
-            { n: '04.2', t: 'film', video: 'assets/video/ch02-films-loop.mp4' } ]
-  };
-  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function renderSlot(old, src) {
-    var live = src && src.href, el = document.createElement(live ? 'a' : 'span');
-    el.className = 'ch' + (live ? '' : ' pending') + (src && src.video ? '' : ' nosignal');
-    el.setAttribute('style', old.getAttribute('style'));
-    el.dataset.slot = old.dataset.slot; el.dataset.ch = src ? src.n : 'x' + old.dataset.slot;
-    if (live) el.href = src.href; else el.setAttribute('aria-disabled', 'true');
-    if (!src) el.classList.add('empty');
-    el.innerHTML = (src && src.video
-      ? '<video muted loop playsinline preload="auto"' + (src.poster ? ' poster="' + esc(src.poster) + '"' : '') + '><source src="' + esc(src.video) + '" type="video/mp4"></video>'
-      : '<span class="ch-static">no signal</span>') +
-      (src ? '<span class="ch-label"><span class="ch-n">' + esc(src.n) + '</span> ' + esc(src.t) + '</span>' : '');
-    old.replaceWith(el);
-    return el;
+  // the strip selects a group: its monitors light up, the rest of the wall dims
+  var keysG = control.querySelectorAll('.ch-key[data-group]');
+  function focusGroup(g) {
+    control.classList.toggle('grouped', !!g);
+    control.querySelectorAll('.ch[data-group]').forEach(function (c) { c.classList.toggle('in-group', c.dataset.group === g); });
+    keysG.forEach(function (k) { var on = k.dataset.group === g; k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); });
   }
-  function take(bus) {
-    var list = BUSES[bus]; if (!list) return;
-    control.querySelectorAll('.ch-key[data-bus]').forEach(function (k) {
-      var on = k.dataset.bus === bus; k.classList.toggle('on', on); k.setAttribute('aria-pressed', on);
-    });
-    control.querySelectorAll('.ch[data-slot]').forEach(function (old) {
-      var el = renderSlot(old, list[+old.dataset.slot - 1]);
-      if (!still) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; el.classList.add('cut'); }
-      var v = el.querySelector('video'); if (v) { var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); }
-    });
-    try { sessionStorage.setItem('bus', bus); } catch (e) {}
-  }
-  control.querySelectorAll('.ch-key[data-bus]').forEach(function (k) {
-    k.addEventListener('click', function () { take(k.dataset.bus); });
+  keysG.forEach(function (k) {
+    k.addEventListener('click', function () { focusGroup(k.classList.contains('on') ? null : k.dataset.group); });
+    k.addEventListener('mouseenter', function () { if (!control.querySelector('.ch-key.on')) control.querySelectorAll('.ch[data-group]').forEach(function (c) { c.classList.toggle('hint', c.dataset.group === k.dataset.group); }); });
+    k.addEventListener('mouseleave', function () { control.querySelectorAll('.ch.hint').forEach(function (c) { c.classList.remove('hint'); }); });
   });
-  try { var saved = sessionStorage.getItem('bus'); if (saved && saved !== '01') take(saved); } catch (e) {}
 
   // back from a channel page with the browser button: show the room as it was
   window.addEventListener('pageshow', function (ev) {
