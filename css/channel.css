@@ -300,3 +300,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--paper); outline
 .hooks li.low b { color: #9C958A; }
 .hooks li.low span { color: #9C958A; }
 .hooks li.sep { height: .6em; }
+
+/* the thread on every case page */
+.holds { color: var(--paper, #EEEAE2); border-left: 3px solid #FF4A3D; padding-left: .8em; margin: 1.2em 0; }

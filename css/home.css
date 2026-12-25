@@ -159,3 +159,14 @@ p { margin: 0; }
 .strip .key { position: relative; overflow: hidden; isolation: isolate; }
 .strip .key::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FF4A3D; transform: scaleX(0); transform-origin: left center; transition: transform .25s ease-out; }
 body.counting .strip .key::before { transform: scaleX(1); transition: transform var(--hold, 5200ms) linear; }
+
+/* the thread: one line that ties every screen together */
+.services.thread b { color: var(--paper); font-weight: 700; }
+@media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
+  /* on wide screens the thread sits bottom left, opposite the keys, like a lower third */
+  .strip { justify-content: space-between; align-items: flex-end; }
+  .services.thread {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;
+    max-width: 30em; margin: 0; font-size: 15px; line-height: 1.55; color: var(--label);
+  }
+}
