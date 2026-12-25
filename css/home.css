@@ -167,6 +167,6 @@ body.counting .strip .key::before { transform: scaleX(1); transition: transform 
   .strip { justify-content: space-between; align-items: flex-end; }
   .services.thread {
     position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;
-    max-width: 30em; margin: 0; font-size: 15px; line-height: 1.55; color: var(--label);
+    max-width: 22em; margin: 0; font-size: 15px; line-height: 1.55; color: var(--label);
   }
 }
