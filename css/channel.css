@@ -290,3 +290,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--paper); outline
 /* the one link out of a channel page: plain, underlined, never a button */
 .case-link { color: var(--paper); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
 .case-link:hover, .case-link:focus-visible { color: var(--live); }
+
+/* the hook board: views, the first line, its translation. The top five lit, the rest dim. */
+.hooks { list-style: none; margin: 0; padding: clamp(18px, 3vw, 44px); display: grid; gap: .55em; align-content: center; height: 100%; box-sizing: border-box; font-size: clamp(15px, 1.55vw, 27px); }
+.hooks li { display: grid; grid-template-columns: 5.2em 1fr; column-gap: 1.2em; align-items: baseline; }
+.hooks b { font-family: var(--label-font, "Turret Road", sans-serif); color: #FF4A3D; text-align: right; font-weight: 700; }
+.hooks span { color: var(--paper, #EEEAE2); }
+.hooks i { grid-column: 2; font-style: normal; color: #9C958A; font-size: .82em; }
+.hooks li.low b { color: #9C958A; }
+.hooks li.low span { color: #9C958A; }
+.hooks li.top:nth-child(5) { padding-bottom: .9em; border-bottom: 0; margin-bottom: .2em; }
