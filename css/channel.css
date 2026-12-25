@@ -299,4 +299,4 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--paper); outline
 .hooks i { grid-column: 2; font-style: normal; color: #9C958A; font-size: .82em; }
 .hooks li.low b { color: #9C958A; }
 .hooks li.low span { color: #9C958A; }
-.hooks li.top:nth-child(5) { padding-bottom: .9em; border-bottom: 0; margin-bottom: .2em; }
+.hooks li.sep { height: .6em; }
