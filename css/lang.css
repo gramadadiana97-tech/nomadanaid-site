@@ -8,3 +8,6 @@
 .lang button.on { color: var(--paper, #EEEAE2); border-bottom-color: var(--paper, #EEEAE2); }
 .lang button:hover:not(.on), .lang button:focus-visible:not(.on) { color: var(--paper, #EEEAE2); }
 @media (max-width: 640px) { .lang { margin-left: 8px; } .lang button { padding: 4px 4px; } }
+
+/* in Romanian, the English glosses under Romanian lines would only repeat them */
+html[lang="ro"] .cg-en, html[lang="ro"] .hooks i { display: none; }

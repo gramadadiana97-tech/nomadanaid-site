@@ -46,12 +46,26 @@
       'universe': 'univers', 'characters': 'personaje', 'episode 1': 'episodul 1', 'episode 2': 'episodul 2'
     }
   };
-  var ATTRS = ['alt', 'aria-label', 'title'];
+  if (window.I18N_EXTRA) ['it', 'ro'].forEach(function (l) {
+    var x = window.I18N_EXTRA[l] || {}; for (var k in x) if (!T[l][k]) T[l][k] = x[k];
+  });
+  var ATTRS = ['alt', 'aria-label', 'title', 'data-sub', 'data-umd', 'data-en', 'data-old'];
   var lang = 'en';
   try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
   if (!T[lang]) lang = 'en';
 
-  function tr(en) { return (lang !== 'en' && T[lang][en]) || en; }
+  function one(en) {
+    if (T[lang][en]) return T[lang][en];
+    var m = /^(\d\d\s)(.+)$/.exec(en);            // "06 the shop" -> "06 " + translation
+    if (m && T[lang][m[2]]) return m[1] + T[lang][m[2]];
+    return en;
+  }
+  function tr(en) {
+    if (lang === 'en' || !en) return en;
+    var whole = one(en); if (whole !== en) return whole;
+    if (en.indexOf(' · ') > -1) return en.split(' · ').map(one).join(' · ');   // monitor labels
+    return en;
+  }
   window.i18nLang = function () { return lang; };
 
   function apply() {
