@@ -170,3 +170,7 @@ body.counting .strip .key::before { transform: scaleX(1); transition: transform 
     max-width: 22em; margin: 0; font-size: 15px; line-height: 1.55; color: var(--label);
   }
 }
+@media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
+  /* the subtitle sits above the corner line, so longer translations never run into it */
+  .subtitle { bottom: 150px; }
+}

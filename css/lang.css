@@ -1,0 +1,10 @@
+/* language keys, top right: small, quiet, the active one in paper white */
+.lang { display: inline-flex; gap: 2px; margin-left: 18px; vertical-align: middle; }
+.lang button {
+  font: inherit; font-family: var(--label-font, "Turret Road", sans-serif); font-size: .85em; letter-spacing: .06em;
+  background: none; border: 0; padding: 4px 6px; cursor: pointer; color: var(--label, #9C958A);
+  border-bottom: 1px solid transparent;
+}
+.lang button.on { color: var(--paper, #EEEAE2); border-bottom-color: var(--paper, #EEEAE2); }
+.lang button:hover:not(.on), .lang button:focus-visible:not(.on) { color: var(--paper, #EEEAE2); }
+@media (max-width: 640px) { .lang { margin-left: 8px; } .lang button { padding: 4px 4px; } }
