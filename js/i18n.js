@@ -22,7 +22,8 @@
       'control room': 'sala regia', 'thinking': 'ragionamento', 'back to the control room': 'torna alla sala regia', 'take your slot': 'prenota il tuo slot',
       'viewer': 'spettatore', 'open': 'apertura', 'faults': 'difetti', 'book': 'manuale', 'voice': 'voce', 'serum': 'siero', 'birthday': 'compleanno',
       'shop': 'negozio', 'between': 'tra campagne', 'results': 'risultati', 'credits': 'crediti', 'shows': 'show', 'hooks': 'hook',
-      'universe': 'universo', 'characters': 'personaggi', 'episode 1': 'episodio 1', 'episode 2': 'episodio 2'
+      'universe': 'universo', 'characters': 'personaggi', 'episode 1': 'episodio 1', 'episode 2': 'episodio 2',
+      'A dark tiled room. A wall of old television monitors, four of them live.': 'Una stanza buia piastrellata. Una parete di vecchi televisori, quattro accesi.'
     },
     ro: {
       'Nomadanaid · Diana Gramada, Creative Director': 'Nomadanaid · Diana Gramada, Director de Creație',
@@ -43,7 +44,8 @@
       'control room': 'regie', 'thinking': 'gândire', 'back to the control room': 'înapoi în regie', 'take your slot': 'rezervă-ți locul',
       'viewer': 'privitorul', 'open': 'deschidere', 'faults': 'probleme', 'book': 'manual', 'voice': 'voce', 'serum': 'ser', 'birthday': 'aniversare',
       'shop': 'magazin', 'between': 'între campanii', 'results': 'rezultate', 'credits': 'credite', 'shows': 'emisiuni', 'hooks': 'hook-uri',
-      'universe': 'univers', 'characters': 'personaje', 'episode 1': 'episodul 1', 'episode 2': 'episodul 2'
+      'universe': 'univers', 'characters': 'personaje', 'episode 1': 'episodul 1', 'episode 2': 'episodul 2',
+      'A dark tiled room. A wall of old television monitors, four of them live.': 'O cameră întunecată, cu faianță. Un perete de televizoare vechi, patru dintre ele în emisie.'
     }
   };
   if (window.I18N_EXTRA) ['it', 'ro'].forEach(function (l) {
