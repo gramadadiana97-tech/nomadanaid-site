@@ -49,7 +49,7 @@
   if (window.I18N_EXTRA) ['it', 'ro'].forEach(function (l) {
     var x = window.I18N_EXTRA[l] || {}; for (var k in x) if (!T[l][k]) T[l][k] = x[k];
   });
-  var ATTRS = ['alt', 'aria-label', 'title', 'data-sub', 'data-umd', 'data-en', 'data-old'];
+  var ATTRS = ['alt', 'aria-label', 'title', 'data-sub', 'data-umd', 'data-en', 'data-old', 'data-note'];
   var lang = 'en';
   try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
   if (!T[lang]) lang = 'en';
@@ -81,7 +81,7 @@
       var out = tr(n.__en);
       n.nodeValue = n.__pad[0] + out + (n.__pad[1] || '');
     }
-    document.querySelectorAll('[alt],[aria-label],[title]').forEach(function (el) {
+    document.querySelectorAll('[alt],[aria-label],[title],[data-note]').forEach(function (el) {
       ATTRS.forEach(function (a) {
         if (!el.hasAttribute(a)) return;
         var key = 'en' + a.replace(/-/g, '');
@@ -93,6 +93,7 @@
       var on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     });
     if (window.liveDraw) window.liveDraw();
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
 
   function set(l) { lang = l; try { localStorage.setItem('lang', l); } catch (e) {} apply(); }
