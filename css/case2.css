@@ -103,3 +103,75 @@ p, h1, h2, h3, ul, ol { margin: 0; }
   .cap { display: grid; grid-template-columns: 2.4em 1fr; margin-top: .7em; font-size: 15px; color: var(--soft); }
   .cap i { font-style: normal; font-family: var(--machine); }
 }
+
+/* ===== v5: smaller number, rundown, reticle, viewer ===== */
+.big { font-size: clamp(54px, 4.6vw, 80px); line-height: .8; }
+.title { margin-top: .45em; }
+.brief { font-size: 15.5px; margin-top: .8em; }
+.result { margin-top: 1.1em; font-size: 15.5px; color: var(--soft); }
+.result b { display: inline; font-size: 1.35em; color: var(--paper); margin-right: .35em; }
+
+/* the rundown: the show's running order; the segment on air is bright, the rest fade with distance */
+.rundown { position: relative; flex: 1; min-height: 180px; margin: 1.6em 0 .6em; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.rundown ol { list-style: none; padding: 0; margin: 0; position: absolute; left: 0; right: 0; top: 50%; transition: transform .6s cubic-bezier(.2,.7,.1,1); }
+.rundown li { display: grid; grid-template-columns: 38px 1fr; align-items: baseline; cursor: pointer; padding: .12em 0; transition: opacity .45s, font-size .45s, color .45s; font-size: clamp(19px, 1.5vw, 24px); line-height: 1.15; color: var(--soft); }
+.rundown li i { font-style: normal; font-family: var(--machine); font-size: 12px; color: var(--dim); }
+.rundown li.on { color: var(--paper); font-size: clamp(26px, 2.2vw, 36px); }
+.rundown li.on i { color: var(--live); }
+.rundown li:hover { color: var(--paper); }
+.now { grid-template-columns: 1fr; min-height: 4.2em; }
+.now .n { display: none; }
+.now .note { font-size: 15.5px; color: var(--soft); }
+.play-head { height: 2px; background: var(--dim); margin-top: 1.2em; position: relative; }
+.play-head span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--paper); }
+.exit { margin-top: .9em; }
+.exit .count { font-family: var(--machine); font-size: 12px; color: var(--soft); }
+@media (max-height: 760px) { .now { display: none; } }
+@media (max-width: 900px) { .rundown, .play-head, .exit .count { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rundown ol, .rundown li { transition: none; } }
+
+/* the reticle: a camera's focus mark follows the pointer over the work */
+@media (hover: hover) and (pointer: fine) {
+  .programme figure:not(.film) { cursor: none; }
+  .reticle { position: fixed; z-index: 30; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .reticle.show { opacity: 1; }
+  .reticle .mk { position: absolute; width: 34px; height: 34px; left: -17px; top: -17px; }
+  .reticle .mk::before, .reticle .mk::after { content: ""; position: absolute; background: var(--paper); }
+  .reticle .mk::before { left: 16.5px; top: 0; width: 1px; height: 34px; }
+  .reticle .mk::after { top: 16.5px; left: 0; height: 1px; width: 34px; }
+  .reticle .mk b { position: absolute; inset: 9px; border: 1px solid var(--paper); border-radius: 50%; }
+  .reticle .lb { position: absolute; left: 26px; top: -7px; white-space: nowrap; font-family: var(--machine); font-size: 11px; letter-spacing: .06em; color: var(--paper); text-shadow: 0 0 8px rgba(0,0,0,.7); }
+}
+.reticle { display: none; }
+@media (hover: hover) and (pointer: fine) { .reticle { display: block; } }
+
+/* reveal: each shot cuts in as it reaches the screen */
+.programme figure img { transition: clip-path .9s cubic-bezier(.2,.7,.1,1), opacity .9s; }
+.js .programme figure:not(.in) img { clip-path: inset(0 0 100% 0); opacity: .4; }
+@media (prefers-reduced-motion: reduce) { .js .programme figure:not(.in) img { clip-path: none; opacity: 1; } }
+
+/* the viewer: click a shot, it takes the full monitor */
+.viewer { position: fixed; inset: 0; z-index: 40; background: rgba(8,7,6,.97); display: none; grid-template-columns: 1fr 96px; }
+.viewer.open { display: grid; }
+.viewer .stage { position: relative; display: flex; align-items: center; justify-content: center; padding: 64px 90px 96px; min-width: 0; }
+.viewer .stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.viewer .vn { position: absolute; left: 90px; bottom: 34px; right: 90px; display: grid; grid-template-columns: 6em 1fr auto; gap: 1em; align-items: baseline; }
+.viewer .vn .c { font-family: var(--machine); font-size: 13px; color: var(--soft); }
+.viewer .vn p { font-style: italic; font-size: 17px; }
+.viewer button { background: none; border: 0; color: var(--paper); font: inherit; cursor: pointer; }
+.viewer .x { position: absolute; top: 22px; left: 90px; font-size: 15px; color: var(--soft); }
+.viewer .x:hover, .viewer .pv:hover, .viewer .nx:hover { color: var(--paper); }
+.viewer .pv, .viewer .nx { position: absolute; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--soft); padding: 20px; }
+.viewer .pv { left: 14px; } .viewer .nx { right: 14px; }
+.viewer .rail { overflow-y: auto; padding: 64px 14px 20px 0; display: flex; flex-direction: column; gap: 8px; scrollbar-width: none; }
+.viewer .rail img { width: 100%; aspect-ratio: 1; object-fit: cover; opacity: .35; cursor: pointer; transition: opacity .2s; }
+.viewer .rail img.on, .viewer .rail img:hover { opacity: 1; }
+@media (max-width: 900px) {
+  .viewer { grid-template-columns: 1fr; }
+  .viewer .rail { display: none; }
+  .viewer .stage { padding: 56px 12px 110px; }
+  .viewer .vn { left: 16px; right: 16px; grid-template-columns: 4em 1fr; }
+  .viewer .x { left: 16px; }
+  .viewer .pv, .viewer .nx { top: auto; bottom: 70px; transform: none; }
+}
