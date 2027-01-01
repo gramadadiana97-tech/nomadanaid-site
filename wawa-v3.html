@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0A09">
 <script>document.documentElement.className='js'+(location.hash==='#s00'&&!matchMedia('(prefers-reduced-motion: reduce)').matches?' arrive':'')</script>
 <link rel="preload" as="image" href="assets/images/wawa/s-08-set-last-1000.webp">
-<link rel="stylesheet" href="css/case2.css?v=8">
+<link rel="stylesheet" href="css/case2.css?v=12">
 <script src="js/i18n-pages.js?v=1" defer></script>
 <script src="js/i18n-case.js?v=1" defer></script>
 <script src="js/i18n.js?v=3" defer></script>
@@ -22,6 +22,8 @@
   <p class="right"><span class="tc">live from italy</span><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button><button type="button" data-lang="ro" aria-pressed="false">RO</button></span></p>
 </header>
 
+<figure class="hero" id="onair" data-no="00" data-note="A founder-led skincare brand with seven honest colours and no system. I built the system, then three paid campaigns and a film on it."><img src="assets/images/wawa/s-08-set-last.jpg" fetchpriority="high" alt="The DermaRevolution set in window light, the wawa card in front."><p class="onair"><span class="tally"></span>01.1 wawa</p></figure>
+
 <aside class="slate" aria-label="About this project">
   <p class="big" aria-label="Channel 01.1">01.1</p>
   <h1 class="title">Wawa Fresh Cosmetics</h1>
@@ -34,7 +36,6 @@
 </aside>
 
 <main class="programme">
-  <figure class="hero" id="onair" data-no="00" data-note="A founder-led skincare brand with seven honest colours and no system. I built the system, then three paid campaigns and a film on it."><img src="assets/images/wawa/s-08-set-last.jpg" fetchpriority="high" alt="The DermaRevolution set in window light, the wawa card in front."><p class="onair"><span class="tally"></span>01.1 wawa</p></figure>
   <div class="gap" data-no="00" data-note="The buyer has read too many labels. A louder promise only confirms her doubt."><ul class="doubts"><li>Another miracle serum.</li><li>If it worked, why is it always on sale?</li><li>Who actually makes this?</li><li>I've read this label before.</li></ul></div>
   <p class="answer">She doesn't need convincing. She needs proof she can check.</p>
   <figure class="c3-13 gap" data-no="01" data-note="Where it started: good products in their old packaging, and a brand that lived only in Andrada&#x27;s head."><img src="assets/images/wawa/s-09-old-label-card.jpg" srcset="assets/images/wawa/s-09-old-label-card-1000.webp 1000w, assets/images/wawa/s-09-old-label-card.jpg 1600w" sizes="(max-width: 900px) 100vw, 66vw" width="1600" height="1600" loading="lazy" decoding="async" alt="A product in its old packaging behind the new wawa card."></figure>
@@ -58,10 +59,11 @@
   <div class="nums gap" data-no="09" data-note="These are the figures I had access to. The rest sit in the client&#x27;s ad account."><div><b>2.1–3.5x</b><span>return on ad spend across three campaigns</span></div><div><b>1.5M+</b><span>impressions in total</span></div><div><b>423K</b><span>impressions in one campaign</span></div><div><b>350+</b><span>purchases in that same campaign</span></div></div>
   <p class="fine">Figures the client shared with me. Research behind the decisions: Obermiller &amp; Spangenberg, 1998; Raghubir &amp; Corfman, 1999.</p>
   <p class="close gap" data-no="10" data-note="If your brand has a real reason to exist and nothing holding it together, this is the work I do.">If your brand has a real reason to exist and nothing holding it together, this is the work I do.</p>
-  <p class="links"><a href="mailto:gramadadiana97@gmail.com?subject=Take%20my%20slot">Take your slot</a><a class="soft" href="https://www.behance.net/gallery/255622015/WAWA-rebranding" target="_blank" rel="noopener">The full brand book on Behance ↗</a><a class="soft" href="index.html#control">Back to the control room</a></p>
+  <p class="links"><a href="mailto:gramadadiana97@gmail.com?subject=Take%20my%20slot">Take your slot</a><a class="soft" href="https://www.behance.net/gallery/255622015/WAWA-rebranding" target="_blank" rel="noopener">The full brand book on Behance ↗</a><a class="soft" href="index.html#control">Back to the control room</a><a class="soft" href="brandskin.html">Next channel: Brandskin →</a></p>
 </main>
 
 <div class="cutin" aria-hidden="true"><img src="assets/images/wawa/s-08-set-last.jpg" alt=""></div>
+<button class="lower" type="button" aria-expanded="false"><span class="tally"></span><span class="lw-n">00</span><span class="lw-t">On air</span><span class="lw-c">00 / 10</span><span class="lw-bar"><span></span></span></button>
 <div class="reticle" aria-hidden="true"><span class="mk"><b></b></span><span class="lb"></span></div>
 <div class="viewer" role="dialog" aria-modal="true" aria-label="Image viewer">
   <div class="stage"><button class="x" type="button">Close · esc</button><button class="pv" type="button" aria-label="Previous">← prev</button><img alt=""><button class="nx" type="button" aria-label="Next">next →</button>
@@ -73,7 +75,7 @@
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var note = document.querySelector('.now .note'), count = document.querySelector('.exit .count');
-  var items = [].slice.call(document.querySelectorAll('.programme [data-note]'));
+  var items = [].slice.call(document.querySelectorAll('.hero, .programme [data-note]'));
   var rd = document.querySelector('.rundown'), ol = rd.querySelector('ol'), lis = [].slice.call(ol.children);
   var last = lis[lis.length - 1].dataset.ch;
   var head = document.querySelector('.play-head span');
@@ -97,6 +99,12 @@
   // phone captions
   items.forEach(function (f) { if (f.tagName !== 'FIGURE') return; var c = document.createElement('figcaption'); c.className = 'cap'; c.innerHTML = '<i>' + f.dataset.no + '</i><span></span>'; c.lastChild.textContent = f.dataset.note; f.appendChild(c); });
 
+  // phone: the on-air strip opens the rundown as a sheet
+  var lower = document.querySelector('.lower');
+  var lw = { n: lower.querySelector('.lw-n'), t: lower.querySelector('.lw-t'), c: lower.querySelector('.lw-c'), bar: lower.querySelector('.lw-bar span') };
+  function closeSheet() { document.body.classList.remove('sheet'); lower.setAttribute('aria-expanded', 'false'); }
+  lower.addEventListener('click', function () { var o = document.body.classList.toggle('sheet'); lower.setAttribute('aria-expanded', o); });
+
   // rundown
   var onCh = null;
   function setCh(ch) {
@@ -105,15 +113,17 @@
     lis.forEach(function (li, i) { var d = Math.abs(li.dataset.ch - ch); li.classList.toggle('on', !d); li.style.opacity = [1, .5, .3, .18, .1][Math.min(d, 4)]; if (!d) k = i; });
     requestAnimationFrame(function () { var a = lis[k]; ol.style.transform = 'translateY(' + (-(a.offsetTop + a.offsetHeight / 2)) + 'px)'; });
     count.textContent = ch + ' / ' + last;
+    lw.n.textContent = ch; lw.c.textContent = ch + ' / ' + last;
+    var li = lis.filter(function (l) { return l.dataset.ch === ch; })[0]; if (li) lw.t.textContent = li.querySelector('span').textContent;
   }
-  lis.forEach(function (li) { li.querySelector('button').addEventListener('click', function () { var t = document.querySelector('.programme [data-no="' + li.dataset.ch + '"]'); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }); });
+  lis.forEach(function (li) { li.querySelector('button').addEventListener('click', function () { var t = document.querySelector('.hero[data-no="' + li.dataset.ch + '"], .programme [data-no="' + li.dataset.ch + '"]'); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); closeSheet(); }); });
   setCh('00');
   window.addEventListener('resize', function () { var c = onCh; onCh = null; setCh(c); });
 
-  document.addEventListener('langchange', function () { var c = document.querySelector('.programme [data-no="' + onCh + '"]'); if (c && window.__cur) note.textContent = window.__cur.dataset.note; else if (c) note.textContent = c.dataset.note; });
+  document.addEventListener('langchange', function () { var c = document.querySelector('.hero[data-no="' + onCh + '"], .programme [data-no="' + onCh + '"]'); if (c && window.__cur) note.textContent = window.__cur.dataset.note; else if (c) note.textContent = c.dataset.note; });
 
   // play head
-  function prog() { var h = document.documentElement.scrollHeight - innerHeight; head.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }
+  function prog() { var h = document.documentElement.scrollHeight - innerHeight; head.style.width = lw.bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }
   addEventListener('scroll', prog, { passive: true }); prog();
 
   // film
@@ -121,7 +131,7 @@
   if (film) film.addEventListener('click', function () { if (film.classList.contains('on')) return; var v = film.querySelector('video'); film.classList.add('on'); v.controls = true; v.play(); });
 
   // on air + reveal
-  var shots = [].slice.call(document.querySelectorAll('.programme figure:not(.film)'));
+  var shots = [].slice.call(document.querySelectorAll('.hero, .programme figure:not(.film)'));
   if ('IntersectionObserver' in window) {
     var cur = null;
     var io = new IntersectionObserver(function (es) {

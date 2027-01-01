@@ -90,6 +90,7 @@
 "← prev": "← prec",
 "Next": "Successiva",
 "next →": "succ →",
+"Next channel: Brandskin →": "Canale successivo: Brandskin →",
 "Skip to the work": "Vai al lavoro",
 "Nomadanaid, back to the control room": "Nomadanaid, torna alla sala regia"
 };
@@ -181,6 +182,7 @@
 "← prev": "← înapoi",
 "Next": "Următoarea",
 "next →": "înainte →",
+"Next channel: Brandskin →": "Canalul următor: Brandskin →",
 "Skip to the work": "Sari la lucrări",
 "Nomadanaid, back to the control room": "Nomadanaid, înapoi în regie"
 };

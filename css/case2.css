@@ -207,3 +207,88 @@ figure { position: relative; }
 .rundown li:focus-within { opacity: 1 !important; }
 .programme figure:not(.film):not(.hero) img { transition: clip-path .9s cubic-bezier(.2,.7,.1,1), opacity .9s, filter .3s; }
 .programme figure:not(.film):hover img { filter: brightness(1.06); }
+
+/* v9: subtitles sit under the shot, never over its own type; the viewer fits the screen */
+.sub { position: static; transform: none; display: table; margin: 10px auto 0; max-width: 92%; background: #1A1816; }
+.viewer { grid-template-rows: 100vh; }
+.viewer .stage { height: 100vh; }
+.viewer .stage img { max-height: calc(100vh - 170px); }
+@media (max-width: 900px) { .viewer { grid-template-rows: 100dvh; } .viewer .stage { height: 100dvh; } .viewer .stage img { max-height: calc(100dvh - 190px); } }
+
+/* ===== v10: the hero sits before the slate in the page; on a phone it is the first thing you see ===== */
+.hero { margin: 78px var(--m) 0 var(--slate); }
+.programme { padding-top: var(--m); }
+@media (hover: hover) and (pointer: fine) { .hero { cursor: none; } }
+.lower { display: none; }
+
+/* ===== the phone: its own layout, not the desktop stacked ===== */
+@media (max-width: 900px) {
+  :root { --m: 18px; }
+  body { font-size: 16px; }
+  .top { padding: 14px var(--m); }
+  /* 1. the shot first, edge to edge */
+  .hero { margin: 0; height: 68svh; min-height: 380px; }
+  .hero img { object-position: 50% 60%; }
+  .onair { top: 62px; left: var(--m); }
+  /* 2. the slate as a title card under it */
+  .slate { padding: 22px var(--m) 8px; }
+  .slate .big { font-size: 44px; }
+  .slate .title { font-size: 30px; margin-top: .35em; }
+  .slate .brief { font-size: 16px; }
+  .slate .result { font-size: 15px; margin-top: .9em; }
+  .slate .result b { font-size: 30px; display: block; margin-bottom: .1em; }
+  .exit { display: none; }
+  /* 3. the programme: full-bleed shots, pairs side by side, short captions */
+  .programme { padding: 10vh 0 18vh; }
+  .programme > * { margin-left: var(--m); margin-right: var(--m); }
+  .programme > figure.gap:not([class*="c"]), .programme > figure.c2-12, .programme > figure.c3-13, .programme > .film { margin-left: 0; margin-right: 0; }
+  .programme > figure.gap:not([class*="c"]) .cap, .programme > figure.c2-12 .cap, .programme > figure.c3-13 .cap, .programme > figure.gap:not([class*="c"]) .sub { margin-left: var(--m); margin-right: var(--m); }
+  .programme { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; row-gap: 0; }
+  .programme > * { grid-column: 1 / -1; margin-top: var(--m); }
+  .programme > .c1-7, .programme > .c1-6 { grid-column: 1 / -1; }
+  .programme > .c5-9 { grid-column: 1 / 2; margin-right: 0; }
+  .programme > .c9-13 { grid-column: 2 / 3; margin-left: 0; }
+  .programme > .c5-9 .cap, .programme > .c9-13 .cap { font-size: 13px; grid-template-columns: 2em 1fr; }
+  .gap, .drop { margin-top: 9vh !important; }
+  .programme > .c1-6, .programme > .c7-13.drop, .programme > .c8-13.drop { margin-top: var(--m) !important; }
+  .programme > .c7-13, .programme > .c8-13 { margin-left: 22%; }
+  .programme > .c1-6, .programme > .c1-7:not(.gap) { margin-right: 22%; }
+  .cap { grid-template-columns: 2.2em 1fr; font-size: 14px; line-height: 1.4; }
+  .sub { font-size: 13px; max-width: 100%; }
+  .doubts { font-size: 38px; line-height: 1.04; }
+  .answer { font-size: 22px; }
+  .kicker, .close { font-size: 34px; }
+  .decision h3 { font-size: 26px; }
+  .decision + .decision { margin-top: 1.6em; }
+  .nums b { font-size: 60px; }
+  .links { flex-direction: column; gap: 1em; font-size: 18px; }
+  .links a { align-self: flex-start; }
+  .film .play { font-size: 20px; padding: 14px var(--m); }
+  /* 4. the on-air strip: a lower third that follows you and opens the running order */
+  .lower { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 10px; position: fixed; z-index: 25; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+    padding: 13px 14px 15px; background: rgba(18,17,15,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--paper); border: 0; font: inherit; text-align: left; cursor: pointer; }
+  .lower .lw-n { font-family: var(--machine); font-size: 13px; color: var(--live); }
+  .lower .lw-t { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lower .lw-c { font-family: var(--machine); font-size: 12px; color: var(--soft); }
+  .lower .lw-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--dim); }
+  .lower .lw-bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--paper); }
+  .rundown { display: block !important; position: fixed; z-index: 24; left: 10px; right: 10px; bottom: calc(66px + env(safe-area-inset-bottom)); margin: 0; flex: none; min-height: 0; max-height: 64svh; overflow-y: auto;
+    background: rgba(18,17,15,.97); padding: 14px 14px 8px; -webkit-mask-image: none; mask-image: none; transform: translateY(12px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+  .sheet .rundown { opacity: 1; transform: none; pointer-events: auto; }
+  .rundown ol { position: static; transform: none !important; }
+  .rundown li, .rundown li.on { opacity: 1 !important; font-size: 21px; }
+  .rundown li button { padding: .32em 0; }
+  .slate .rundown { display: block; }
+}
+/* v11 phone fixes */
+.sub { width: fit-content; }
+@media (max-width: 900px) {
+  .hero { height: 56svh; min-height: 340px; }
+  .sub { max-width: calc(100% - 2 * var(--m)); }
+  .film .play { top: 0; bottom: auto; }
+  .viewer .vn { bottom: 74px; }
+  .viewer .pv, .viewer .nx { bottom: 14px; padding: 14px; }
+  .viewer .pv { left: 4px; } .viewer .nx { right: 4px; }
+  .viewer .x { top: 16px; }
+}
+.links { flex-wrap: wrap; row-gap: .8em; } .links a { white-space: nowrap; }
