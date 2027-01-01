@@ -292,3 +292,56 @@ figure { position: relative; }
   .viewer .x { top: 16px; }
 }
 .links { flex-wrap: wrap; row-gap: .8em; } .links a { white-space: nowrap; }
+
+/* ===== v13: rule, then proof ===== */
+.shot { position: relative; }
+/* chapter heads: the reason comes before the pictures */
+.head { grid-column: 1 / 10; display: grid; grid-template-columns: 3.2em 1fr; column-gap: .4em; margin-bottom: 1.2em; }
+.head .hn { font-family: var(--machine); font-size: 22px; color: var(--live); padding-top: .35em; }
+.head h2 { font-weight: 400; font-size: clamp(30px, 3vw, 52px); line-height: 1.02; letter-spacing: -.01em; }
+.head p { grid-column: 2; color: var(--soft); font-size: 18px; line-height: 1.45; max-width: 34em; margin-top: .6em; }
+.aside { align-self: end; color: var(--soft); font-size: 15px; }
+.aside a { color: var(--paper); border-bottom: 1px solid currentColor; }
+.c1-9 { grid-column: 1 / 10; } .c10-13 { grid-column: 10 / 13; }
+/* focus marks: the decision inside the picture, framed the way a camera frames a face */
+.fm { position: absolute; pointer-events: none; }
+.fm::before, .fm::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--live);
+  -webkit-mask: linear-gradient(#000 0 0) top left / 14px 14px no-repeat, linear-gradient(#000 0 0) top right / 14px 14px no-repeat, linear-gradient(#000 0 0) bottom left / 14px 14px no-repeat, linear-gradient(#000 0 0) bottom right / 14px 14px no-repeat;
+          mask: linear-gradient(#000 0 0) top left / 14px 14px no-repeat, linear-gradient(#000 0 0) top right / 14px 14px no-repeat, linear-gradient(#000 0 0) bottom left / 14px 14px no-repeat, linear-gradient(#000 0 0) bottom right / 14px 14px no-repeat; }
+.fm::after { display: none; }
+.fm i { position: absolute; left: -1px; top: -1px; transform: translateY(-100%); font-style: normal; font-family: var(--machine); font-size: 11px; letter-spacing: .04em; white-space: nowrap; background: var(--live); color: #fff; padding: 3px 6px 2px; }
+.fm[style*="top:0%"] i { top: auto; bottom: -1px; transform: translateY(100%); }
+.js .programme figure:not(.in) .fm { opacity: 0; transform: scale(1.12); }
+.fm { transition: opacity .5s .7s, transform .6s .7s cubic-bezier(.2,.7,.1,1); }
+@media (prefers-reduced-motion: reduce) { .fm { transition: none; } .js .programme figure:not(.in) .fm { opacity: 1; transform: none; } }
+/* the triad: three rules in the book above the three shots they produced */
+.triad { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--m); row-gap: 14px; }
+.triad .rule { position: relative; }
+.triad .tl { display: block; margin-top: .5em; font-family: var(--machine); font-size: 12px; color: var(--soft); letter-spacing: .04em; }
+.triad .made img { aspect-ratio: 1; object-fit: cover; }
+.triad .made { position: relative; }
+.triad .made::before { content: "↓"; position: absolute; top: -34px; left: 0; font-family: var(--machine); font-size: 13px; color: var(--live); }
+/* the run: every post of a campaign, in order, one voice */
+.strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.strip .thumb { position: relative; }
+.strip .thumb img { aspect-ratio: 1; object-fit: cover; }
+.strip .tn { display: block; margin-top: .35em; font-family: var(--machine); font-size: 11px; color: var(--soft); }
+@media (max-width: 900px) {
+  .head { grid-template-columns: 2.4em 1fr; }
+  .head h2 { font-size: 32px; } .head p { font-size: 16px; grid-column: 1 / -1; }
+  .aside { margin-top: .6em; }
+  .fm i { font-size: 10px; padding: 2px 5px 1px; }
+  .programme > .triad { column-gap: 8px; }
+  .triad .tl { font-size: 10px; }
+  .triad .made::before { top: -26px; }
+  .programme > .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; margin-left: 0; margin-right: 0; padding: 0 var(--m); scrollbar-width: none; }
+  .strip .thumb { flex: 0 0 38%; scroll-snap-align: start; }
+}
+@media (max-width: 900px) {
+  .programme > * { grid-column: 1 / -1 !important; }
+  .programme > .head { display: grid; }
+  .programme > .c1-9 { margin-right: 0; }
+  .programme > .aside { margin-top: .4em !important; }
+  .triad .made img, .strip .thumb img { aspect-ratio: 1; }
+}
+.strip { grid-template-columns: repeat(var(--n, 8), 1fr); }
