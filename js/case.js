@@ -73,7 +73,7 @@
     var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
     reveal.forEach(function (f) { rv.observe(f); });
     // loops play only while on screen
-    var vids = [].slice.call(document.querySelectorAll('.programme .vid video'));
+    var vids = [].slice.call(document.querySelectorAll('.programme .vid video, .programme .stepvid'));
     var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
     if (!reduce) vids.forEach(function (v) { vo.observe(v); });
   } else reveal.forEach(function (f) { f.classList.add('in'); });

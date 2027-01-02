@@ -377,3 +377,48 @@ figure.r45 img, figure.r45 video { aspect-ratio: 4 / 5; object-fit: cover; }
   .hero .hero-sub { bottom: 12px; width: max-content; max-width: 90%; }
 }
 html[lang="ro"] .hooks2 .en { display: none; } html[lang="ro"] .hooks2 li { grid-template-columns: 5.2em 1fr; }
+
+/* ===== v17: the site's own two voices, the same as page 1 and the wall =====
+   reading voice: the typewriter (Lettera 22, Courier New where it is not installed)
+   machine voice: Turret Road. No third face. */
+:root { --read: 'Lettera 22', 'Courier New', monospace; }
+@font-face { font-family: 'Lettera 22'; src: url('../assets/fonts/olivetti-lettera-22.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+body { letter-spacing: -.02em; font-size: 16px; }
+.doubts, .now .note, .film .play, .decision h3, .nums span, .answer { font-style: normal; }
+.doubts { font-size: clamp(28px, 3.3vw, 60px); line-height: 1.12; letter-spacing: -.04em; }
+.title { font-size: clamp(24px, 1.9vw, 32px); letter-spacing: -.04em; }
+.head h2 { font-size: clamp(26px, 2.4vw, 42px); letter-spacing: -.04em; line-height: 1.08; }
+.kicker, .close { font-size: clamp(28px, 3.1vw, 56px); letter-spacing: -.045em; line-height: 1.08; }
+.decision h3 { font-size: clamp(22px, 2vw, 34px); letter-spacing: -.04em; }
+.answer { font-size: clamp(19px, 1.6vw, 26px); letter-spacing: -.03em; }
+.brief, .head p, .decision p, .now .note, .fine, .aside, .cap, .sub { letter-spacing: -.02em; }
+.head p, .brief { font-size: 15.5px; line-height: 1.5; }
+.rundown li { font-size: clamp(16px, 1.25vw, 20px); letter-spacing: -.03em; }
+.rundown li.on { font-size: clamp(22px, 1.8vw, 30px); }
+.hooks2 li .ro { font-size: clamp(17px, 1.5vw, 24px); letter-spacing: -.03em; }
+.hooks2 li .en { font-style: normal; font-size: 14px; }
+.sub { font-size: clamp(13px, .95vw, 15px); }
+/* the process steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--k, 3), 1fr); gap: var(--m); }
+.steps li { display: grid; align-content: start; gap: .6em; }
+.steps .sn { font-family: var(--machine); font-size: 13px; color: var(--live); }
+.steps b { font-family: var(--read); font-weight: 400; font-size: clamp(18px, 1.45vw, 24px); letter-spacing: -.04em; line-height: 1.15; }
+.steps p { color: var(--soft); font-size: 15px; line-height: 1.45; }
+.steps .line { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #14120F; padding: 8%; text-align: center; font-size: clamp(15px, 1.3vw, 21px); letter-spacing: -.03em; line-height: 1.3; }
+.steps img, .steps video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+/* the pillar split: the book's rule for the feed, drawn to scale */
+.pillars { display: flex; width: 100%; height: 54px; gap: 3px; margin: .4em 0 .2em; }
+.pillars span { display: flex; align-items: flex-end; padding: 0 0 7px 8px; background: #1C1A17; font-family: var(--machine); font-size: 12px; color: var(--paper); white-space: nowrap; overflow: hidden; }
+.pillars span:first-child { background: #2A2622; }
+.pillars-wrap .tl { font-family: var(--machine); font-size: 12px; color: var(--soft); }
+.credits { list-style: none; margin: 0; padding: 0; display: grid; gap: .9em; }
+.credits li { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+.credits li span { color: var(--soft); }
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr; }
+  .credits li { grid-template-columns: 1fr; gap: .2em; }
+  .pillars span { font-size: 10px; padding-left: 5px; }
+  .doubts { font-size: 30px; } .kicker, .close { font-size: 28px; } .head h2 { font-size: 26px; }
+}
+.credits b.cr { font-family: var(--read); font-weight: 400; }
+.programme .film video, .js .programme .film:not(.in) video, .js .programme .steps video { clip-path: none !important; opacity: 1 !important; }
