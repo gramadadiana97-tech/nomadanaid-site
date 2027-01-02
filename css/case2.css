@@ -422,3 +422,8 @@ body { letter-spacing: -.02em; font-size: 16px; }
 }
 .credits b.cr { font-family: var(--read); font-weight: 400; }
 .programme .film video, .js .programme .film:not(.in) video, .js .programme .steps video { clip-path: none !important; opacity: 1 !important; }
+
+/* v19: portrait hero (Sød recap) sits whole on its own fabric */
+.hero.tall { background: #e2331f url(../assets/images/sod/tex-red-1000.webp) center/cover; }
+.hero.tall video { object-fit: contain; background: transparent; }
+.cutin.tall { background: #e2331f; } .cutin.tall img { object-fit: contain; }
